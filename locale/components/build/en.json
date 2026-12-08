@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Build and signing",
+    "description": "Build support: Gradle builds, the Gradle-free quick pipeline, project scaffolding, release keystores and signing. Debug quick builds are marked debuggable."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Third-party emulators",
+    "description": "Discovers LDPlayer, BlueStacks, Nox, Genymotion and Windows Subsystem for Android and connects them over adb. Detection and connection only; it never guesses a commercial emulator's launch command."
+  }
+}

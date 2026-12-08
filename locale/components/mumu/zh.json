@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MuMu 模拟器",
+    "description": "MuMu 支持组件：发现本机 MuMu 实例，读取实例 UUID 和 adb 端口，启动、停止并连接。只负责 MuMu；Google AVD 和其他模拟器不需要它。"
+  }
+}

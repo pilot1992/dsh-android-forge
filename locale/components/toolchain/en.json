@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "JDK and Gradle",
+    "description": "Toolchain support: detects local JDKs and Gradle, checks version compatibility, downloads and installs JDK 17/21 or Gradle, and switches the active version. Builds and tests use it."
+  }
+}

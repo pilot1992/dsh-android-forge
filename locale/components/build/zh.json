@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "构建与签名",
+    "description": "构建支持组件：Gradle 构建、免 Gradle 的 quick 构建、工程模板生成、release keystore 与签名。quick 的 debug 包会带可调试标记。"
+  }
+}

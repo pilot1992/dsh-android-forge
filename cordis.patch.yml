@@ -1,0 +1,24 @@
+# Android workshop: Google's Android SDK/emulator + adb + APK builds, with a
+# sidebar page for device instances and a settings section for tool selection.
+#
+# Six loader entries, one plugin package: the main workshop component owns
+# shared services and the main UI; `android-forge-mumu` owns MuMu lifecycle,
+# `android-forge-external` owns detection-only third-party families,
+# `android-forge-toolchain` owns JDK/Gradle, `android-forge-avd` owns AVD and
+# emulator lifecycle, and `android-forge-build` owns APK builds and signing.
+# They are components of the same bundle (each listed separately in the plugin
+# detail page), not separate plugins.
+- insert:
+    - id: android-forge
+      name: dsh-android-forge
+    - id: android-forge-mumu
+      name: dsh-android-forge/mumu
+    - id: android-forge-external
+      name: dsh-android-forge/external
+    - id: android-forge-toolchain
+      name: dsh-android-forge/toolchain
+    - id: android-forge-avd
+      name: dsh-android-forge/avd
+    - id: android-forge-build
+      name: dsh-android-forge/build
+

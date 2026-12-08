@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+vendor/scrcpy-server-5.0.1 binary
+*.png binary
+*.jpg binary
+*.webp binary

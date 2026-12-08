@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MuMu emulator",
+    "description": "MuMu support: discovers local MuMu instances, reads their UUID and adb port, starts, stops and connects them. MuMu only; Google AVDs and other emulators do not need this component."
+  }
+}

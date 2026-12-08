@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "第三方模拟器",
+    "description": "自动发现 LDPlayer、BlueStacks、Nox、Genymotion 和 Windows Subsystem for Android，并把它们接到 adb。只做检测和连接，不猜启动命令，避免误操作商业模拟器的数据。"
+  }
+}

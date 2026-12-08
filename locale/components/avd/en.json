@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AVDs and emulator",
+    "description": "Manages Google AVDs: create, start, stop, restart, wait for boot, read and edit hardware config, and save/load/delete snapshots. Delete and wipe first verify the AVD is not running."
+  }
+}

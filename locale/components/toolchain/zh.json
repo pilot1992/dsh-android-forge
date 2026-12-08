@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "JDK 与 Gradle",
+    "description": "工具链支持组件：探测本机 JDK 和 Gradle，判断版本是否适配，一键下载安装 JDK 17/21 或 Gradle，并切换当前使用版本。构建和测试依赖它。"
+  }
+}

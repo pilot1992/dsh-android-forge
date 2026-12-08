@@ -1,0 +1,71 @@
+{
+  "name": "dsh-android-forge",
+  "version": "1.0.0",
+  "description": "Android workshop for DeepSeek Harness: Google's Android tools, AVD emulators, adb, APK builds, and device management in one sidebar page.",
+  "type": "module",
+  "main": "./index.js",
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-android-forge#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-android-forge/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.3.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./mumu": "./lib/components/mumu-plugin.js",
+    "./external": "./lib/components/external-plugin.js",
+    "./toolchain": "./lib/components/toolchain-plugin.js",
+    "./avd": "./lib/components/avd-plugin.js",
+    "./build": "./lib/components/build-plugin.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./mumu/locale/*.json": "./locale/components/mumu/*.json",
+    "./external/locale/*.json": "./locale/components/external/*.json",
+    "./toolchain/locale/*.json": "./locale/components/toolchain/*.json",
+    "./avd/locale/*.json": "./locale/components/avd/*.json",
+    "./build/locale/*.json": "./locale/components/build/*.json",
+    "./mumu/icon": "./icon.svg",
+    "./external/icon": "./icon.svg",
+    "./toolchain/icon": "./icon.svg",
+    "./avd/icon": "./icon.svg",
+    "./build/icon": "./icon.svg",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "vendor",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "android",
+    "avd",
+    "emulator",
+    "adb",
+    "apk",
+    "gradle"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
