@@ -43,6 +43,6 @@ Not available: creating/starting/stopping AVDs, snapshots, hardware config, MuMu
 
 ## Versioning
 
-All official packages are versioned together (`2.0.0`). Optional packages require `dsh-android-forge@^2.0.0`; a package built against a different core major version should declare that explicitly and be tested against it.
+All official packages are versioned together (`2.0.1`). Optional packages require `dsh-android-forge@^2.0.1`; a package built against a different core major version should declare that explicitly and be tested against it.
 
 See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator package example.

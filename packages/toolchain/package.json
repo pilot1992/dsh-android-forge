@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-toolchain",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "JDK and Gradle management for dsh-android-forge.",
   "type": "module",
   "main": "./index.js",

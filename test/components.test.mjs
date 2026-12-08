@@ -87,7 +87,7 @@ function makeComponent(manager, overrides = {}) {
 
 await check('the core package exposes an extension API and only the core row', () => {
   const manifest = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.version, '2.0.0')
+  assert.equal(manifest.version, '2.0.1')
   assert.equal(manifest.exports['./extension'], './extension.js')
   assert.equal(manifest.exports['./lib/*'], './lib/*')
   assert.equal(manifest.exports['./mumu'], undefined)
@@ -107,7 +107,7 @@ await check('each optional component is its own bundle package', () => {
   for (const [dir, name] of Object.entries(components)) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
     assert.equal(manifest.name, name)
-    assert.equal(manifest.version, '2.0.0')
+    assert.equal(manifest.version, '2.0.1')
     assert.equal(manifest.exports['.'], './index.js')
     assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
     assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.0.0')

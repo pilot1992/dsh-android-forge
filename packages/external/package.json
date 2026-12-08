@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-external",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Detection-only support for LDPlayer, BlueStacks, Nox, Genymotion and WSA in dsh-android-forge.",
   "type": "module",
   "main": "./index.js",

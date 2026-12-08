@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-avd",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Google AVD and emulator lifecycle for dsh-android-forge.",
   "type": "module",
   "main": "./index.js",
