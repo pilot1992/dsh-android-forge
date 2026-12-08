@@ -23,18 +23,18 @@ import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { createAdb } from '../lib/adb.js'
-import { createAvdManager, parseSizeMb, validateConfigChanges } from '../lib/avd.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createAvdManager, parseSizeMb, validateConfigChanges } from '../packages/avd/avd.js'
 import {
   buildStartArgs,
   createEmulator,
   listSnapshots,
   validateSnapshotName,
-} from '../lib/emulator.js'
-import { createEnvironment } from '../lib/env.js'
-import { createSettings } from '../lib/settings.js'
-import { createTasks } from '../lib/tasks.js'
-import { sleep } from '../lib/util.js'
+} from '../packages/avd/emulator.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { sleep } from '../packages/core/lib/util.js'
 
 let passed = 0
 let failed = 0
@@ -931,3 +931,5 @@ async function main() {
 }
 
 await main()
+
+

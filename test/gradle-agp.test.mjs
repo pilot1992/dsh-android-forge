@@ -19,12 +19,12 @@ import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createTasks } from '../lib/tasks.js'
-import { createGradleBuilder } from '../lib/build/gradle.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { createGradleBuilder } from '../packages/build/gradle.js'
 
-const DEFAULT_ROOT = 'D:\\Documents\\Tools\\.scratch\\forge-android\\buildspike'
+const DEFAULT_ROOT = process.env.FORGE_AGP_ROOT ?? path.join(process.env.TEMP ?? '.', 'dsh-android-forge')
 const projectDir = process.env.FORGE_AGP_PROJECT || path.join(DEFAULT_ROOT, 'agp-demo')
 const jdk = process.env.FORGE_AGP_JDK || path.join(DEFAULT_ROOT, 'jdk21', 'jdk-21.0.13.1+2')
 const gradleHome = process.env.FORGE_AGP_HOME || path.join(DEFAULT_ROOT, 'gradle-home-agp')
@@ -113,3 +113,5 @@ check('the APK looks like an Android package', () => {
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed > 0) process.exitCode = 1
 else console.log('ALL PASS')
+
+

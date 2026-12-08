@@ -1,13 +1,20 @@
 # Changelog
 
+## 2.0.0 — 2026-12-08
+
+Monorepo split: install only the components you need.
+
+- **Core `dsh-android-forge`** is now required and contains shared services, 17 tools, the right-sidebar control surface, device/app/screen/input/logcat/files/performance/debugging, and the public `dsh-android-forge/extension` API.
+- **Optional packages**, each its own DSH bundle with a peer dependency on the core:
+  - `dsh-android-forge-avd` — AVD definitions, emulator lifecycle, snapshots, hardware config.
+  - `dsh-android-forge-build` — Gradle, quick builds, scaffolding, signing.
+  - `dsh-android-forge-toolchain` — JDK/Gradle detection, download, switching.
+  - `dsh-android-forge-mumu` — MuMu detection, identity and lifecycle.
+  - `dsh-android-forge-external` — LDPlayer/BlueStacks/Nox/Genymotion/WSA detection and connect.
+- **Extensibility**: third-party bundles can register emulator families through `registerExternalComponent` without patching the core. See `docs/EXTENDING.md`.
+- Separate English (`README.md`) and Chinese (`README.zh.md`) READMEs.
+- `npm install --no-package-lock` sets up workspace links for development.
+
 ## 1.0.0 — 2026-12-08
 
-Initial public release.
-
-- 17 agent tools for Android environment, SDK, AVD/emulator, adb, apps, screen, input, logcat, files, build, test, toolchain, performance and JDWP debugging.
-- Six loader components in one bundle: core workshop, MuMu lifecycle, third-party emulator detection, JDK/Gradle toolchain, AVD/emulator lifecycle, build/signing.
-- Right-sidebar Android tab with live screen and scrcpy-backed touch; adb fallback.
-- AVD snapshots, hardware config, fail-closed destructive operations.
-- Gradle-free quick builds, Gradle builds, scaffolding, release keystores and signing.
-- Performance snapshots, continuous sessions, comparison, Perfetto traces, heap dumps and method traces.
-- Unit suite (26 files) with opt-in real-device gates.
+Initial public release with one bundle containing six loader components.

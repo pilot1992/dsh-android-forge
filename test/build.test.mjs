@@ -20,21 +20,22 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 
-const LIB = 'file:///D:/Documents/Tools/dsh-android-forge/lib/'
+const LIB = new URL('../packages/build/', import.meta.url).href
+const CORE = new URL('../packages/core/lib/', import.meta.url).href
 // A per-run scratch directory: two suites (or two agents) may run this file at
 // the same time, and a shared path made one of them see EBUSY / a missing APK.
-const SCRATCH_ROOT = 'D:/Documents/Tools/.scratch/forge-android'
+const SCRATCH_ROOT = path.join(tmpdir(), 'dsh-android-forge')
 await mkdir(SCRATCH_ROOT, { recursive: true })
 const WORK = await mkdtemp(path.join(SCRATCH_ROOT, 'build-run-'))
 
-const { createSettings } = await import(`${LIB}settings.js`)
-const { createEnvironment } = await import(`${LIB}env.js`)
-const { createTasks } = await import(`${LIB}tasks.js`)
-const { createScaffold } = await import(`${LIB}build/scaffold.js`)
-const { createQuickBuilder } = await import(`${LIB}build/quick.js`)
+const { createSettings } = await import(`${CORE}settings.js`)
+const { createEnvironment } = await import(`${CORE}env.js`)
+const { createTasks } = await import(`${CORE}tasks.js`)
+const { createScaffold } = await import(`${LIB}scaffold.js`)
+const { createQuickBuilder } = await import(`${LIB}quick.js`)
 const {
   addZipEntry,
   classifyQuickFailure,
@@ -53,7 +54,7 @@ const {
   readZipEntries,
   summarizeStages,
   zipEntryNames,
-} = await import(`${LIB}build/quick.js`)
+} = await import(`${LIB}quick.js`)
 const {
   classifyGradleFailure,
   detectAndroidPlugin,
@@ -65,8 +66,8 @@ const {
   pickGradleEntry,
   sortApksNewestFirst,
   createGradleBuilder,
-} = await import(`${LIB}build/gradle.js`)
-const { runProcess } = await import(`${LIB}process.js`)
+} = await import(`${LIB}gradle.js`)
+const { runProcess } = await import(`${CORE}process.js`)
 
 // ---------------------------------------------------------------------------
 // Tiny test harness
@@ -980,7 +981,6 @@ async function trivialGradleProject(dir) {
 async function findGradleJdk() {
   const roots = [
     process.env.FORGE_TEST_JAVA_HOME ?? '',
-    'D:/Documents/Tools/.scratch/forge-android/buildspike',
     path.join(homedir(), '.gradle', 'jdks'),
     path.join(homedir(), '.jdks'),
     'C:/Program Files/Java',
@@ -1040,6 +1040,8 @@ const gradlePaths = await gradleCandidates()
 const gradleJdks = await findGradleJdk()
 if (gradlePaths.length === 0) {
   skip('Gradle runner：真实 Gradle 跑一个 trivial 工程', '机器上找不到 gradle（PATH 和 wrapper 缓存都没有）')
+} else if (gradleJdks.length === 0) {
+  skip('Gradle runner：真实 Gradle 跑一个 trivial 工程', '找不到 Gradle 兼容的 JDK 17–23；设置 FORGE_TEST_JAVA_HOME 后重试')
 } else {
   console.log(`\n# gradle candidates: ${gradlePaths.join(' | ')}`)
   console.log(`# gradle-compatible JDKs: ${gradleJdks.map(jdk => `${jdk.home} (${jdk.major})`).join(' | ') || '无（只有默认 JDK）'}`)
@@ -1160,3 +1162,6 @@ if (failed > 0) {
 }
 console.log(`ALL PASS — ${passed} cases passed, ${skipped} skipped`)
 process.exit(0)
+
+
+

@@ -1,0 +1,47 @@
+{
+  "name": "dsh-android-forge-external",
+  "version": "2.0.0",
+  "description": "Detection-only support for LDPlayer, BlueStacks, Nox, Genymotion and WSA in dsh-android-forge.",
+  "type": "module",
+  "main": "./index.js",
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-android-forge#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-android-forge/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "peerDependencies": {
+    "dsh-android-forge": "^2.0.0"
+  },
+  "devDependencies": {
+    "dsh-android-forge": "file:../core"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "external-emulators.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependenciesMeta": {
+    "dsh-android-forge": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-android-forge",
+  "version": "2.0.0",
+  "description": "Core Android workshop for DeepSeek Harness: environment/SDK/adb, device control, live screen, app management, files, performance and debugging.",
+  "type": "module",
+  "main": "./index.js",
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-android-forge#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-android-forge/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.3.0"
+  },
+  "exports": {
+    "./extension": "./extension.js",
+    "./lib/*": "./lib/*",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "extension.js",
+    "index.js",
+    "lib",
+    "client.js",
+    "vendor",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "android",
+    "avd",
+    "emulator",
+    "adb",
+    "apk",
+    "gradle"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

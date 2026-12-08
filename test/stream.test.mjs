@@ -20,15 +20,15 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createPngSplitter, createStreamer } from '../lib/streamer.js'
-import { createRoutes } from '../lib/routes.js'
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createAdb } from '../lib/adb.js'
-import { createTasks } from '../lib/tasks.js'
-import { createDevices } from '../lib/devices.js'
-import { createActions } from '../lib/actions.js'
-import { createInspector } from '../lib/inspect.js'
+import { createPngSplitter, createStreamer } from '../packages/core/lib/streamer.js'
+import { createRoutes } from '../packages/core/lib/routes.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { createDevices } from '../packages/core/lib/devices.js'
+import { createActions } from '../packages/core/lib/actions.js'
+import { createInspector } from '../packages/core/lib/inspect.js'
 
 let passed = 0
 let failed = 0
@@ -304,3 +304,5 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+

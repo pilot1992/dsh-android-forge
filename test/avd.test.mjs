@@ -23,10 +23,10 @@ import {
   resolveDeviceProfile,
   resolveImageSpec,
   validateAvdName,
-} from '../lib/avd.js'
-import { scanAvdFiles } from '../lib/avd-files.js'
-import { createEnvironment } from '../lib/env.js'
-import { createSettings } from '../lib/settings.js'
+} from '../packages/avd/avd.js'
+import { scanAvdFiles } from '../packages/core/lib/avd-files.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createSettings } from '../packages/core/lib/settings.js'
 
 let passed = 0
 let failed = 0
@@ -413,3 +413,5 @@ async function staleExists(target) {
 }
 
 await main()
+
+

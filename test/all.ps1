@@ -7,6 +7,11 @@
 # suite still passes. Any failing file makes this script exit non-zero.
 
 $ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+if (-not (Test-Path (Join-Path $root 'node_modules\dsh-android-forge'))) {
+  Write-Host 'Workspace links are missing. Run `npm install --no-package-lock` in the repository root first.' -ForegroundColor Yellow
+  exit 1
+}
 $failed = @()
 $files = Get-ChildItem -Path $PSScriptRoot -Filter '*.test.mjs' | Sort-Object Name
 if ($files.Count -eq 0) {

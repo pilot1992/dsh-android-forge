@@ -16,10 +16,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Link workspace packages
+        run: npm install --no-package-lock --ignore-scripts
+
       - name: Syntax check
         shell: pwsh
         run: |
-          $files = Get-ChildItem -Recurse -Include *.js -File | Where-Object { $_.FullName -notmatch '\\vendor\\' }
+          $files = Get-ChildItem -Recurse -Include *.js -File | Where-Object { $_.FullName -notmatch '\\vendor\\|\\node_modules\\|\\.git\\' }
           foreach ($file in $files) {
             node --check $file.FullName
             if ($LASTEXITCODE -ne 0) { throw "syntax check failed: $($file.FullName)" }

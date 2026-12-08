@@ -15,13 +15,13 @@ import path from 'node:path'
 import {
   clampInt, cleanJson, clip, compareVersionsDesc, formatBytes, formatDuration,
   isPngBuffer, pngSize, squashProgress, stripAnsi,
-} from '../lib/util.js'
-import { createTasks } from '../lib/tasks.js'
-import { createSettings, defaultSettings, normalizeSettings } from '../lib/settings.js'
-import { isBatchFile, quoteWindowsArg, resolveExecutable, runProcess, startDetached } from '../lib/process.js'
-import { createAdb, extractDumpXml, parseDeviceLines, parseGetProp, parseWmOutput } from '../lib/adb.js'
-import { avdRecord, parseImageDir, parseIni, scanAvdFiles } from '../lib/avd-files.js'
-import { createEnvironment } from '../lib/env.js'
+} from '../packages/core/lib/util.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { createSettings, defaultSettings, normalizeSettings } from '../packages/core/lib/settings.js'
+import { isBatchFile, quoteWindowsArg, resolveExecutable, runProcess, startDetached } from '../packages/core/lib/process.js'
+import { createAdb, extractDumpXml, parseDeviceLines, parseGetProp, parseWmOutput } from '../packages/core/lib/adb.js'
+import { avdRecord, parseImageDir, parseIni, scanAvdFiles } from '../packages/core/lib/avd-files.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
 
 let passed = 0
 let failed = 0
@@ -445,6 +445,8 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+
 
 
 

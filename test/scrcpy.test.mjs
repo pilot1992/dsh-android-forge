@@ -10,7 +10,7 @@
  */
 
 import assert from 'node:assert/strict'
-import { encodeScroll, encodeTouch, SCRCPY_VERSION } from '../lib/scrcpy.js'
+import { encodeScroll, encodeTouch, SCRCPY_VERSION } from '../packages/core/lib/scrcpy.js'
 
 let passed = 0
 let failed = 0
@@ -74,3 +74,5 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
+

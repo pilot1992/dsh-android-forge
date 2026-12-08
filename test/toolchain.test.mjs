@@ -22,10 +22,10 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createTasks } from '../lib/tasks.js'
-import { runProcess } from '../lib/process.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { runProcess } from '../packages/core/lib/process.js'
 import {
   GRADLE_FALLBACK_VERSIONS,
   GRADLE_VERSIONS_URL,
@@ -34,7 +34,7 @@ import {
   createToolchain,
   parseGradleVersionText,
   parseJavaVersionText,
-} from '../lib/toolchain.js'
+} from '../packages/toolchain/toolchain.js'
 
 // ---------------------------------------------------------------------------
 // Harness
@@ -878,3 +878,5 @@ if (process.env.FORGE_TOOLCHAIN_E2E !== '1') {
 console.log(`\n${passed} passed, ${failed} failed${skipped > 0 ? `, ${skipped} skipped` : ''}`)
 if (failed > 0) process.exitCode = 1
 else console.log('ALL PASS')
+
+

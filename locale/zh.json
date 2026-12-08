@@ -1,8 +1,0 @@
-{
-  "meta": {
-    "title": "安卓工坊",
-    "description": "用这台电脑上的 Google 安卓工具链开发和测试安卓应用：探测 SDK / JDK / Gradle 并管理它们的版本与路径，创建并启动 AVD 模拟器（含硬件参数与快照），连接第三方模拟器，运行 adb 命令，安装和启动应用，点按/滑动/输入，截图与界面检查，读 logcat，构建 APK（Gradle 或免 Gradle 的 Kotlin/Java 快速构建），跑单元测试与仪器测试，用 JDWP 断点调试，做性能监测（快照/连续采样/对比/Perfetto），以及发布签名。装好后多出 android_env、android_devices、android_avd、android_emulator、android_sdk、android_adb、android_app、android_input、android_screen、android_logcat、android_build、android_task、android_toolchain、android_perf、android_test、android_files、android_debug 十七个工具。侧边栏有「安卓工坊」和「操控台」两页，右侧边栏还有「安卓」实时画面页；「设置 → 安卓工坊 / 工具链 / 操控」三页。插件由六个组件组成：android-forge（共享服务、十七个工具、页面与设置）、android-forge-mumu（MuMu 生命周期）、android-forge-external（LDPlayer/BlueStacks/Nox/Genymotion/WSA 检测）、android-forge-toolchain（JDK/Gradle）、android-forge-avd（AVD 与模拟器进程/快照）、android-forge-build（Gradle/quick/签名）；职责与缺失行为见 docs/COMPONENTS.md。停用插件只是拿掉这些工具和页面，SDK、模拟器、应用数据都不受影响。",
-    "detail": "docs/DETAIL.zh.md"
-  }
-}
-

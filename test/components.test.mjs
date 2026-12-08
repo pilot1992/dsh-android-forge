@@ -8,9 +8,9 @@
 
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createMuMuComponent, MUMU_FAMILY, mumuId } from '../lib/components/mumu.js'
-import { GENERIC_FAMILIES, createGenericExternalComponent } from '../lib/components/external-emulators.js'
-import { componentRegistrations, onExternalComponentChange, registerExternalComponent } from '../lib/components/registry.js'
+import { createMuMuComponent, MUMU_FAMILY, mumuId } from '../packages/mumu/mumu.js'
+import { GENERIC_FAMILIES, createGenericExternalComponent } from '../packages/external/external-emulators.js'
+import { componentRegistrations, onExternalComponentChange, registerExternalComponent } from '../packages/core/lib/components/registry.js'
 
 let passed = 0
 let failed = 0
@@ -85,24 +85,45 @@ function makeComponent(manager, overrides = {}) {
   })
 }
 
-await check('the bundle declares the MuMu entry as a second component', () => {
-  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.exports['./mumu'], './lib/components/mumu-plugin.js')
-  assert.equal(manifest.exports['./external'], './lib/components/external-plugin.js')
-  assert.equal(manifest.exports['./toolchain'], './lib/components/toolchain-plugin.js')
-  assert.equal(manifest.exports['./avd'], './lib/components/avd-plugin.js')
-  assert.equal(manifest.exports['./build'], './lib/components/build-plugin.js')
-  const patch = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
-  assert.match(patch, /id:\s*android-forge-mumu/)
-  assert.match(patch, /name:\s*dsh-android-forge\/mumu/)
-  assert.match(patch, /id:\s*android-forge-external/)
-  assert.match(patch, /name:\s*dsh-android-forge\/external/)
-  assert.match(patch, /id:\s*android-forge-toolchain/)
-  assert.match(patch, /name:\s*dsh-android-forge\/toolchain/)
-  assert.match(patch, /id:\s*android-forge-avd/)
-  assert.match(patch, /name:\s*dsh-android-forge\/avd/)
-  assert.match(patch, /id:\s*android-forge-build/)
-  assert.match(patch, /name:\s*dsh-android-forge\/build/)
+await check('the core package exposes an extension API and only the core row', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.version, '2.0.0')
+  assert.equal(manifest.exports['./extension'], './extension.js')
+  assert.equal(manifest.exports['./lib/*'], './lib/*')
+  assert.equal(manifest.exports['./mumu'], undefined)
+  const patch = readFileSync(new URL('../packages/core/cordis.patch.yml', import.meta.url), 'utf8')
+  assert.match(patch, /id:\s*android-forge\n/)
+  assert.doesNotMatch(patch, /android-forge-mumu|android-forge-build/)
+})
+
+await check('each optional component is its own bundle package', () => {
+  const components = {
+    mumu: 'dsh-android-forge-mumu',
+    external: 'dsh-android-forge-external',
+    toolchain: 'dsh-android-forge-toolchain',
+    avd: 'dsh-android-forge-avd',
+    build: 'dsh-android-forge-build',
+  }
+  for (const [dir, name] of Object.entries(components)) {
+    const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
+    assert.equal(manifest.name, name)
+    assert.equal(manifest.version, '2.0.0')
+    assert.equal(manifest.exports['.'], './index.js')
+    assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.0.0')
+    const patch = readFileSync(new URL(`../packages/${dir}/cordis.patch.yml`, import.meta.url), 'utf8')
+    assert.match(patch, new RegExp(`id:\\s*android-forge-${dir}`))
+    assert.match(patch, new RegExp(`name:\\s*${name}`))
+  }
+})
+
+await check('an optional package registers through the public extension API', async () => {
+  const { apply } = await import('../packages/mumu/index.js')
+  let cleanup
+  apply({ effect: fn => { cleanup = fn() } })
+  assert.ok(componentRegistrations().has('mumu'))
+  cleanup()
+  assert.equal(componentRegistrations().has('mumu'), false)
 })
 
 await check('the shared registry notifies listeners and unregisters', () => {
@@ -259,4 +280,6 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
+
 

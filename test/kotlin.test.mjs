@@ -20,12 +20,13 @@
 
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync } from 'node:fs'
-import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 
-const LIB = 'file:///D:/Documents/Tools/dsh-android-forge/lib/'
-const WORK = 'D:/Documents/Tools/.scratch/forge-android/impl-kotlin/test-work'
+const LIB = new URL('../packages/build/', import.meta.url).href
+const CORE = new URL('../packages/core/lib/', import.meta.url).href
+const WORK = await mkdtemp(path.join(tmpdir(), 'forge-kotlin-'))
 
 const {
   DEFAULT_JVM_TARGET,
@@ -34,8 +35,8 @@ const {
   buildKotlincArgs,
   createKotlinToolchain,
   parseKotlincVersion,
-} = await import(`${LIB}build/kotlin.js`)
-const { runProcess } = await import(`${LIB}process.js`)
+} = await import(`${LIB}kotlin.js`)
+const { runProcess } = await import(`${CORE}process.js`)
 
 // ---------------------------------------------------------------------------
 // Tiny test harness (same shape as test/build.test.mjs)
@@ -1018,3 +1019,5 @@ if (failed > 0) {
 }
 console.log(`ALL PASS — ${passed} cases passed, ${skipped} skipped`)
 process.exit(0)
+
+

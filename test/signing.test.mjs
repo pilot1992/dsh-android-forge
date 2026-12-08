@@ -15,9 +15,9 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createSettings, defaultSettingsPath } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createSigning, maskPassword, resolvePassword } from '../lib/build/signing.js'
+import { createSettings, defaultSettingsPath } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createSigning, maskPassword, resolvePassword } from '../packages/build/signing.js'
 
 let passed = 0
 let failed = 0
@@ -153,3 +153,5 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+

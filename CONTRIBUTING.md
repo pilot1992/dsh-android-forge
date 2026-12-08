@@ -21,10 +21,10 @@ node test/core.test.mjs
 
 ## Architecture
 
-- `index.js` — Host entry: shared services, tool registration, routes, guidance.
-- `lib/actions.js` — the single operations layer shared by tools and HTTP routes.
-- `lib/components/` — the six loader components. `registry.js` registers external emulator families; `runtime.js` publishes host services and component services. A new emulator family needs a component file, a loader row, and a registry entry — not a branch in `lib/external.js`.
-- `client.js` — right-sidebar Android tab, left workshop page, settings pages.
+- `packages/core/index.js` — Host entry: shared services, tool registration, routes, guidance.
+- `packages/core/lib/actions.js` — the single operations layer shared by tools and HTTP routes.
+- `packages/core/lib/components/` — the core extension points. `registry.js` registers external emulator families; `runtime.js` publishes host services and named services. Official optional packages live in `packages/`; a new emulator family is a separate bundle that calls `registerExternalComponent` — not a branch in `packages/core/lib/external.js`.
+- `packages/core/client.js` — right-sidebar Android tab, left workshop page, settings pages.
 - `vendor/` — pinned third-party binaries; do not edit them in place.
 
 ## Pull requests

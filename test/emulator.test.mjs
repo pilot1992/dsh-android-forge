@@ -16,14 +16,14 @@ import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { createAdb } from '../lib/adb.js'
-import { createAvdManager } from '../lib/avd.js'
-import { createEmulator, buildStartArgs, explainEmulatorLog, normalizePortStart, parseEmuAvdName, parseEmulatorState, pickConsolePort, portFromSerial, serialForPort, splitExtraArgs, tailLines } from '../lib/emulator.js'
-import { createEnvironment } from '../lib/env.js'
-import { isProcessAlive, killTree, startDetached } from '../lib/process.js'
-import { createSettings } from '../lib/settings.js'
-import { createTasks } from '../lib/tasks.js'
-import { sleep } from '../lib/util.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createAvdManager } from '../packages/avd/avd.js'
+import { createEmulator, buildStartArgs, explainEmulatorLog, normalizePortStart, parseEmuAvdName, parseEmulatorState, pickConsolePort, portFromSerial, serialForPort, splitExtraArgs, tailLines } from '../packages/avd/emulator.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { isProcessAlive, killTree, startDetached } from '../packages/core/lib/process.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { sleep } from '../packages/core/lib/util.js'
 
 let passed = 0
 let failed = 0
@@ -870,3 +870,5 @@ async function waitForPid(pid, timeoutMs) {
 }
 
 await main()
+
+

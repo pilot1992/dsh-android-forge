@@ -40,11 +40,11 @@ import {
   parseThermal,
   summarizeSamples,
   toCsv,
-} from '../lib/perf.js'
-import { createAdb } from '../lib/adb.js'
-import { createEnvironment } from '../lib/env.js'
-import { createSettings } from '../lib/settings.js'
-import { createTasks } from '../lib/tasks.js'
+} from '../packages/core/lib/perf.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
 
 // ---------------------------------------------------------------------------
 // Fixtures: real device output, trimmed
@@ -914,3 +914,5 @@ if (failed > 0) {
   }
   process.exitCode = 1
 }
+
+

@@ -11,7 +11,7 @@
 
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
-import { createTouchChannel } from '../lib/touch.js'
+import { createTouchChannel } from '../packages/core/lib/touch.js'
 
 let passed = 0
 let failed = 0
@@ -190,4 +190,6 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
+
 

@@ -23,22 +23,24 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { tmpdir } from 'node:os'
 import { inflateRawSync } from 'node:zlib'
 
-const LIB = 'file:///D:/Documents/Tools/dsh-android-forge/lib/'
-const SCRATCH_ROOT = 'D:/Documents/Tools/.scratch/forge-android'
+const LIB = new URL('../packages/build/', import.meta.url).href
+const CORE = new URL('../packages/core/lib/', import.meta.url).href
+const SCRATCH_ROOT = path.join(tmpdir(), 'dsh-android-forge')
 await mkdir(SCRATCH_ROOT, { recursive: true })
 // Per-run directory so two suites can run at the same time without EBUSY.
 const WORK = await mkdtemp(path.join(SCRATCH_ROOT, 'quick-kotlin-run-'))
 
-const { createSettings } = await import(`${LIB}settings.js`)
-const { createEnvironment } = await import(`${LIB}env.js`)
-const { createTasks } = await import(`${LIB}tasks.js`)
-const { createScaffold, kotlinProjectFiles, quickProjectFiles } = await import(`${LIB}build/scaffold.js`)
-const { createQuickBuilder, readZipEntries } = await import(`${LIB}build/quick.js`)
-const { DEFAULT_KOTLIN_VERSION, createKotlinToolchain } = await import(`${LIB}build/kotlin.js`)
-const { runProcess } = await import(`${LIB}process.js`)
-const { formatBytes } = await import(`${LIB}util.js`)
+const { createSettings } = await import(`${CORE}settings.js`)
+const { createEnvironment } = await import(`${CORE}env.js`)
+const { createTasks } = await import(`${CORE}tasks.js`)
+const { createScaffold, kotlinProjectFiles, quickProjectFiles } = await import(`${LIB}scaffold.js`)
+const { createQuickBuilder, readZipEntries } = await import(`${LIB}quick.js`)
+const { DEFAULT_KOTLIN_VERSION, createKotlinToolchain } = await import(`${LIB}kotlin.js`)
+const { runProcess } = await import(`${CORE}process.js`)
+const { formatBytes } = await import(`${CORE}util.js`)
 
 // ---------------------------------------------------------------------------
 // Harness (same shape as test/build.test.mjs)
@@ -495,3 +497,5 @@ if (failed > 0) {
 }
 console.log(`ALL PASS — ${passed} cases passed, ${skipped} skipped`)
 process.exit(0)
+
+

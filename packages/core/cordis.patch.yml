@@ -1,0 +1,5 @@
+# Core component only. Optional packages live in packages/* and each has its own bundle patch.
+# Install dsh-android-forge first, then the optional packages you need.
+- insert:
+    - id: android-forge
+      name: dsh-android-forge

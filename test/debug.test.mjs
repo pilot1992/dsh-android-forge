@@ -41,10 +41,10 @@ import {
   parseJdbPrompt,
   parsePidOutput,
   crashReport,
-} from '../lib/debug.js'
-import { createAdb } from '../lib/adb.js'
-import { createEnvironment } from '../lib/env.js'
-import { createSettings } from '../lib/settings.js'
+} from '../packages/core/lib/debug.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createSettings } from '../packages/core/lib/settings.js'
 
 // ---------------------------------------------------------------------------
 // Harness
@@ -81,7 +81,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const PLUGIN_DIR = path.resolve(HERE, '..')
 const WORKSPACE = path.resolve(PLUGIN_DIR, '..')
-const SCRATCH = path.join(WORKSPACE, '.scratch', 'forge-android')
+const SCRATCH = path.join(tmpdir(), 'dsh-android-forge')
 
 /** A jdb binary that exists on disk, so `jdbExecutable()` resolves it. */
 async function makeFakeJdk() {
@@ -1371,3 +1371,5 @@ if (failed > 0) {
   }
   process.exitCode = 1
 }
+
+

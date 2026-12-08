@@ -209,7 +209,7 @@ globalThis.window = {
 }
 const captured = { definition: null }
 
-await import(pathToFileURL(join(import.meta.dirname, '..', 'client.js')).href)
+await import(pathToFileURL(join(import.meta.dirname, '..', 'packages', 'core', 'client.js')).href)
 assert.notEqual(captured.definition, null, 'client.js must register a module loader factory')
 
 function createReactDom() {
@@ -3236,6 +3236,9 @@ if (failures.length > 0) {
   // explicitly instead of waiting for the event loop to drain.
   process.exit(0)
 }
+
+
+
 
 
 

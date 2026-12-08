@@ -12,7 +12,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { buildScreenrecordArgs, createRecorder, MAX_RECORD_SECONDS, remotePathFor } from '../lib/record.js'
+import { buildScreenrecordArgs, createRecorder, MAX_RECORD_SECONDS, remotePathFor } from '../packages/core/lib/record.js'
 
 let passed = 0
 let failed = 0
@@ -129,3 +129,5 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+

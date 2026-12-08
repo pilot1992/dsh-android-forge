@@ -1,0 +1,51 @@
+{
+  "name": "dsh-android-forge-build",
+  "version": "2.0.0",
+  "description": "Gradle, quick build, scaffolding and signing for dsh-android-forge.",
+  "type": "module",
+  "main": "./index.js",
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-android-forge#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-android-forge/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "peerDependencies": {
+    "dsh-android-forge": "^2.0.0"
+  },
+  "devDependencies": {
+    "dsh-android-forge": "file:../core"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "gradle.js",
+    "quick.js",
+    "scaffold.js",
+    "signing.js",
+    "kotlin.js",
+    "LICENSE"
+  ],
+  "peerDependenciesMeta": {
+    "dsh-android-forge": {
+      "optional": true
+    }
+  }
+}

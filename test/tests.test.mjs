@@ -30,11 +30,11 @@ import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from 'node:f
 import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createTasks } from '../lib/tasks.js'
-import { createAdb } from '../lib/adb.js'
-import { createGradleBuilder } from '../lib/build/gradle.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { createAdb } from '../packages/core/lib/adb.js'
+import { createGradleBuilder } from '../packages/build/gradle.js'
 import {
   DEFAULT_RUNNER,
   MAX_CASES,
@@ -44,7 +44,7 @@ import {
   parseAmInstrument,
   parseJUnitXml,
   summarizeCases,
-} from '../lib/tests.js'
+} from '../packages/core/lib/tests.js'
 
 // ---------------------------------------------------------------------------
 // Harness
@@ -1102,8 +1102,6 @@ async function findGradleJdks() {
   /** @type {string[]} */
   const roots = [
     process.env.FORGE_TEST_JAVA_HOME ?? '',
-    'D:/Documents/Tools/.scratch/forge-android/buildspike/jdk21',
-    'D:/Documents/Tools/.scratch/forge-android/buildspike/jdk17',
     path.join(homedir(), '.gradle', 'jdks'),
     path.join(homedir(), '.jdks'),
     'C:/Program Files/Java',
@@ -1290,7 +1288,6 @@ if (gradleLaunchers.length === 0) {
   async function e2eWorkRoot() {
     const preferred = [
       process.env.FORGE_TEST_WORK ?? '',
-      'D:/Documents/Tools/.scratch/forge-android/test-work/tests-e2e',
       path.join(process.cwd(), '.forge-tests-e2e'),
     ].filter(entry => entry !== '')
     for (const root of preferred) {
@@ -1355,7 +1352,6 @@ if (gradleLaunchers.length === 0) {
   async function gradleHomeCandidates() {
     const candidates = [
       process.env.FORGE_TEST_GRADLE_HOME ?? '',
-      'D:/Documents/Tools/.scratch/forge-android/test-work/gradle-home-tests',
       path.join(process.cwd(), '.forge-tests-gradle-home'),
     ].filter(entry => entry !== '')
     const userHome = path.join(homedir(), '.gradle')
@@ -1550,3 +1546,5 @@ if (failed > 0) {
 }
 console.log(`ALL PASS — ${passed} cases passed, ${skipped} skipped`)
 process.exit(0)
+
+

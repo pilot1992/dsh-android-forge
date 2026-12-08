@@ -3,7 +3,7 @@
  *
  * Plain `assert`, no framework: one PASS/FAIL line per case, `ALL PASS` at the
  * end, exit code 1 on any failure. Run with
- *   pwsh -File .scratch/forge-android/run-node.ps1 test/inspect.test.mjs
+ *   node test/inspect.test.mjs
  *
  * The pure cases are exhaustive (they are the only way to exercise the XML
  * fallback on this machine: `uiautomator dump` is SIGKILLed here, see below).
@@ -47,11 +47,11 @@ import {
   splitAnnotatedPng,
   substituteLabels,
   timestampName,
-} from '../lib/inspect.js'
-import { isCompletePng, pngSize, sleep } from '../lib/util.js'
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createAdb } from '../lib/adb.js'
+} from '../packages/core/lib/inspect.js'
+import { isCompletePng, pngSize, sleep } from '../packages/core/lib/util.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createAdb } from '../packages/core/lib/adb.js'
 
 /* ------------------------------------------------------------------ harness */
 
@@ -1078,3 +1078,5 @@ if (failures.length === 0) {
 process.stdout.write(`\n${failures.length} FAILED, ${passed} passed, ${skipped} skipped\n`)
 for (const failure of failures) process.stdout.write(`  - ${failure.name}\n`)
 process.exit(1)
+
+

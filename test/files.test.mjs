@@ -3,7 +3,7 @@
  *
  * Plain `assert`, no framework: one PASS/FAIL line per case, `ALL PASS` at the
  * end, exit code 1 on any failure. Run with
- *   pwsh -File .scratch/forge-android/run-node.ps1 test/files.test.mjs
+ *   node test/files.test.mjs
  *
  * The parser fixtures are *real* output captured from this machine's device
  * (toybox 0.8.11-android, Android 15, adb 1.0.41 / platform-tools 37.0.1) with
@@ -36,7 +36,7 @@ import {
   parseDfOutput,
   parseLsOutput,
   quoteShellArg,
-} from '../lib/files.js'
+} from '../packages/core/lib/files.js'
 
 /* ------------------------------------------------------------------ harness */
 
@@ -1036,9 +1036,9 @@ await check('an unavailable adb becomes a message, never a rejection', async () 
 if (process.env.FORGE_FILES_E2E !== '1') {
   skipLine('E2E: list/mkdir/push/pull/readText/rename/remove on a real device', 'set FORGE_FILES_E2E=1 to run')
 } else {
-  const { createAdb } = await import('../lib/adb.js')
-  const { createEnvironment } = await import('../lib/env.js')
-  const { createSettings } = await import('../lib/settings.js')
+  const { createAdb } = await import('../packages/core/lib/adb.js')
+  const { createEnvironment } = await import('../packages/core/lib/env.js')
+  const { createSettings } = await import('../packages/core/lib/settings.js')
 
   const env = createEnvironment({ settings: createSettings({ filePath: path.join(sandbox, 'e2e-settings.json'), logger }), logger })
   let adbPath = ''
@@ -1213,3 +1213,5 @@ if (failures.length === 0) {
 process.stdout.write(`\n${failures.length} FAILED, ${passed} passed, ${skipped} skipped\n`)
 for (const failure of failures) process.stdout.write(`  - ${failure.name}\n`)
 process.exit(1)
+
+

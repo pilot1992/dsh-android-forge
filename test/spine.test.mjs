@@ -15,11 +15,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { briefCandidate, createDevices, describeDevice } from '../lib/devices.js'
-import { createActions } from '../lib/actions.js'
-import { createRoutes } from '../lib/routes.js'
-import { createTasks } from '../lib/tasks.js'
-import { createSettings } from '../lib/settings.js'
+import { briefCandidate, createDevices, describeDevice } from '../packages/core/lib/devices.js'
+import { createActions } from '../packages/core/lib/actions.js'
+import { createRoutes } from '../packages/core/lib/routes.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
+import { createSettings } from '../packages/core/lib/settings.js'
 
 let passed = 0
 let failed = 0
@@ -554,6 +554,8 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+
 
 
 

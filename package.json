@@ -1,11 +1,14 @@
 {
-  "name": "dsh-android-forge",
-  "version": "1.0.0",
-  "description": "Android workshop for DeepSeek Harness: Google's Android tools, AVD emulators, adb, APK builds, and device management in one sidebar page.",
+  "name": "dsh-android-forge-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Monorepo for the Android workshop: core plus optional AVD, build, toolchain, MuMu and third-party emulator packages.",
   "type": "module",
-  "main": "./index.js",
-  "author": "pilot1992",
+  "workspaces": [
+    "packages/*"
+  ],
   "license": "MIT",
+  "author": "pilot1992",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
@@ -14,58 +17,7 @@
   "bugs": {
     "url": "https://github.com/pilot1992/dsh-android-forge/issues"
   },
-  "engines": {
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
-  },
-  "exports": {
-    ".": "./index.js",
-    "./mumu": "./lib/components/mumu-plugin.js",
-    "./external": "./lib/components/external-plugin.js",
-    "./toolchain": "./lib/components/toolchain-plugin.js",
-    "./avd": "./lib/components/avd-plugin.js",
-    "./build": "./lib/components/build-plugin.js",
-    "./client": "./client.js",
-    "./locale/*.json": "./locale/*.json",
-    "./mumu/locale/*.json": "./locale/components/mumu/*.json",
-    "./external/locale/*.json": "./locale/components/external/*.json",
-    "./toolchain/locale/*.json": "./locale/components/toolchain/*.json",
-    "./avd/locale/*.json": "./locale/components/avd/*.json",
-    "./build/locale/*.json": "./locale/components/build/*.json",
-    "./mumu/icon": "./icon.svg",
-    "./external/icon": "./icon.svg",
-    "./toolchain/icon": "./icon.svg",
-    "./avd/icon": "./icon.svg",
-    "./build/icon": "./icon.svg",
-    "./icon": "./icon.svg"
-  },
-  "files": [
-    "index.js",
-    "lib",
-    "client.js",
-    "vendor",
-    "locale",
-    "docs",
-    "icon.svg",
-    "cordis.patch.yml",
-    "README.md"
-  ],
-  "keywords": [
-    "deepseek-harness",
-    "dsh-plugin",
-    "android",
-    "avd",
-    "emulator",
-    "adb",
-    "apk",
-    "gradle"
-  ],
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true
-    }
+  "scripts": {
+    "test": "pwsh -File test/all.ps1"
   }
 }

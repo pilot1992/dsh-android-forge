@@ -11,8 +11,8 @@
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
-import { createActions } from '../lib/actions.js'
-import { createSettings } from '../lib/settings.js'
+import { createActions } from '../packages/core/lib/actions.js'
+import { createSettings } from '../packages/core/lib/settings.js'
 
 let passed = 0
 let failed = 0
@@ -310,3 +310,5 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+

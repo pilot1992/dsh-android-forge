@@ -12,8 +12,8 @@
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
-import { createTools } from '../lib/tools.js'
-import { createTasks } from '../lib/tasks.js'
+import { createTools } from '../packages/core/lib/tools.js'
+import { createTasks } from '../packages/core/lib/tasks.js'
 
 let passed = 0
 let failed = 0
@@ -383,6 +383,8 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+
 
 
 

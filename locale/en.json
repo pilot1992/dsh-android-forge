@@ -1,8 +1,0 @@
-{
-  "meta": {
-    "title": "Android workshop",
-    "description": "Build and test Android apps with this machine's Google toolchain: probe and manage the SDK, JDKs and Gradle (versions and paths), create and boot AVDs (hardware config and snapshots), attach third-party emulators, run adb, install and launch apps, tap/swipe/type, capture screenshots and inspect the hierarchy, read logcat, build APKs (Gradle or a Gradle-free Kotlin/Java quick pipeline), run unit and instrumented tests, debug with JDWP breakpoints, profile performance (snapshots, continuous sessions, comparison, Perfetto) and sign releases. Adds seventeen tools: android_env, android_devices, android_avd, android_emulator, android_sdk, android_adb, android_app, android_input, android_screen, android_logcat, android_build, android_task, android_toolchain, android_perf, android_test, android_files, android_debug. The sidebar has 「Android workshop」 and 「Control desk」, and the right sidebar has an 「Android」 live-screen tab; Settings has three pages: Android workshop / Toolchain / Control. The plugin is composed of six components: android-forge (shared services, tools, pages and settings), android-forge-mumu (MuMu lifecycle), android-forge-external (LDPlayer/BlueStacks/Nox/Genymotion/WSA detection), android-forge-toolchain (JDK/Gradle), android-forge-avd (AVD and emulator process/snapshots), and android-forge-build (Gradle/quick/signing); responsibilities and behavior when absent are in docs/COMPONENTS.md. Disabling the plugin only removes tools and pages; the SDK, emulators and app data are untouched.",
-    "detail": "docs/DETAIL.md"
-  }
-}
-

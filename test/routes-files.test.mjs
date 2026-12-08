@@ -16,7 +16,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { createRoutes } from '../lib/routes.js'
+import { createRoutes } from '../packages/core/lib/routes.js'
 
 let passed = 0
 let failed = 0
@@ -229,3 +229,5 @@ if (failed > 0) {
 } else {
   console.log('ALL PASS')
 }
+
+

@@ -3,7 +3,7 @@
  *
  * Plain `assert`, no framework: one PASS/FAIL line per case, `ALL PASS` at the
  * end, exit code 1 on any failure. Run with
- *   pwsh -File .scratch/forge-android/run-node.ps1 test/app.test.mjs
+ *   node test/app.test.mjs
  *
  * The parsers are tested against output captured from this machine's aapt2 and
  * adb. The lifecycle cases run against whatever adb reports as online: they
@@ -29,13 +29,13 @@ import {
   parseInstallOutput,
   parsePmPath,
   validateApkPath,
-} from '../lib/app.js'
-import { createSettings } from '../lib/settings.js'
-import { createEnvironment } from '../lib/env.js'
-import { createAdb } from '../lib/adb.js'
+} from '../packages/core/lib/app.js'
+import { createSettings } from '../packages/core/lib/settings.js'
+import { createEnvironment } from '../packages/core/lib/env.js'
+import { createAdb } from '../packages/core/lib/adb.js'
 
 /** The quick-build spike APK another agent produced; the only tiny APK here. */
-const SPIKE_APK = 'D:\\Documents\\Tools\\.scratch\\forge-android\\apkspike\\build\\out.apk'
+const SPIKE_APK = process.env.FORGE_TEST_APK ?? ''
 
 /** Package the spike APK installs as (aapt2 dump badging, this machine). */
 const SPIKE_PACKAGE = 'com.example.quickbuild'
@@ -516,3 +516,5 @@ if (failures.length === 0) {
 process.stdout.write(`\n${failures.length} FAILED, ${passed} passed, ${skipped} skipped\n`)
 for (const failure of failures) process.stdout.write(`  - ${failure.name}\n`)
 process.exit(1)
+
+

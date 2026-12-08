@@ -1,0 +1,47 @@
+{
+  "name": "dsh-android-forge-toolchain",
+  "version": "2.0.0",
+  "description": "JDK and Gradle management for dsh-android-forge.",
+  "type": "module",
+  "main": "./index.js",
+  "author": "pilot1992",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
+  },
+  "homepage": "https://github.com/pilot1992/dsh-android-forge#readme",
+  "bugs": {
+    "url": "https://github.com/pilot1992/dsh-android-forge/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "peerDependencies": {
+    "dsh-android-forge": "^2.0.0"
+  },
+  "devDependencies": {
+    "dsh-android-forge": "file:../core"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "toolchain.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependenciesMeta": {
+    "dsh-android-forge": {
+      "optional": true
+    }
+  }
+}
