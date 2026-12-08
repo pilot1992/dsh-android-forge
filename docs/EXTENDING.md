@@ -141,7 +141,7 @@ my-emulator/
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.0.0"
+    "dsh-android-forge": "^2.0.1"
   },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" }
