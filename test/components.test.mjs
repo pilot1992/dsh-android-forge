@@ -110,7 +110,7 @@ await check('each optional component is its own bundle package', () => {
     assert.equal(manifest.version, '2.0.1')
     assert.equal(manifest.exports['.'], './index.js')
     assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
-    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.0.0')
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.0.1')
     const patch = readFileSync(new URL(`../packages/${dir}/cordis.patch.yml`, import.meta.url), 'utf8')
     assert.match(patch, new RegExp(`id:\\s*android-forge-${dir}`))
     assert.match(patch, new RegExp(`name:\\s*${name}`))
