@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/external/index.js'
+export { apply, name } from './external/index.js'
 

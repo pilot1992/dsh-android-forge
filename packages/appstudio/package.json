@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-appstudio",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "App Studio backend for dsh-android-forge: project registry, candidate Gradle builds, native debug-scene checkpoint/restore and comment drafts.",
   "type": "module",
   "main": "./index.js",
@@ -24,7 +24,7 @@
     "./client": "./client.js"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.5.0",
+    "dsh-android-forge": "^2.5.1",
     "dsh-android-forge-build": "^2.4.0"
   },
   "peerDependenciesMeta": {

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="APK build">
+  <path d="M8 13.5 18 8l10 5.5v13L18 32 8 26.5z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M8 13.5 18 19l10-5.5M18 19v13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+  <path d="m21 6 8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m25.5 4.5 6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+</svg>

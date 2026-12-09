@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/appstudio/index.js'
+export { apply, name } from './appstudio/index.js'
 

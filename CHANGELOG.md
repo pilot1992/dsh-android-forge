@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.1 — 2026-12-09
+
+- Give every component row its own localized `meta.title` / `meta.description` and a distinct SVG icon (AVD, build, JDK/Gradle, MuMu, third-party emulators, WSL2, App Studio).
+- Export each component's locale and icon through explicit package subpaths so DSH Plugin Manager can read them without loading the component.
+- Rename the core row to “Android workshop core” / “安卓工坊核心” and describe the component-row model.
+- Tested component isolation: disabling **build** leaves devices/toolchain/screen working while `android_build` reports the component is not loaded; disabling **AVD** leaves devices/screen working while AVD lifecycle/config reports the component is not loaded; disabling **App Studio** leaves build/WSL/core working. All rows were re-enabled afterwards.
+- Release workflow now writes the matching `CHANGELOG.md` section into the GitHub release body, so release notes are not just generated commit titles.
+
 ## 2.5.0 — 2026-12-09
 
 - Repackage the project as **one DSH plugin bundle with component rows**, not multiple separately installed plugins. The root `cordis.patch.yml` mounts core, AVD, build, toolchain, MuMu, external, WSL and App Studio rows; Plugin Manager enables/disables each row.

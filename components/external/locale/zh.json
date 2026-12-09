@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "第三方模拟器",
+    "description": "检测 LDPlayer、BlueStacks、Nox、Genymotion 和 Windows Subsystem for Android，连接它们的 adb 端点，并在设备列表里显示。只做检测与连接，不猜商业模拟器的启动命令；未启用时可手动填 host:port。"
+  }
+}

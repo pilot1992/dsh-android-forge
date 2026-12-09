@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Third-party emulators">
+  <path d="M12 8v6M18 8v6M24 8v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M8.5 14h19v6.5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M18 24.5V30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M14 30h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>

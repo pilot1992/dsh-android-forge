@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "APK build",
+    "description": "Build APKs with a real Gradle project or the Gradle-free quick pipeline, scaffold a minimal project, sign releases and optionally install/launch in one step. Requires a local JDK and Gradle; without this row the core can still install existing APKs, read logs and debug."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "App Studio",
+    "description": "把 Android Gradle 工程登记为项目，构建/验证/应用 candidate，读写 native debug scene，记录点击评论并生成迭代提示；工作台页面含实时画面、评论和 candidate 操作。构建需要启用 APK 构建组件，场景恢复需要应用集成 debug scene bridge。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AVD emulators",
+    "description": "Create, start, stop and delete Google AVDs; manage snapshots and hardware configuration (RAM, cameras, GPS, keyboard, sensors, resolution). Requires the Android emulator and a system image; without this row the core can still attach to devices that are already running."
+  }
+}

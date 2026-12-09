@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/toolchain/index.js'
+export { apply, name } from './toolchain/index.js'
 

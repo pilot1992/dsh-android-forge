@@ -13,6 +13,8 @@
 | `android-forge-wsl` | `packages/wsl` | no | WSL2 detection/configuration, Linux emulator start/stop and host adb bridge. Requires a user-provided WSL2 + Linux Android SDK/emulator/AVD. |
 | `android-forge-appstudio` | `packages/appstudio` | no | project registry, candidate build/validate/promote, native debug scene checkpoint/restore, comment drafts, iteration prompts and a compact workbench page. Requires the build row for actual runs. |
 
+Each row has its own localized `meta.title`/`meta.description` and SVG icon under `components/<row>/`; the package exports the matching `./components/<row>/locale/*.json` and `./components/<row>/icon` subpaths so Plugin Manager can render them without activating the row.
+
 ## Install and enable rules
 
 1. Install the single bundle from the repository root / release tarball. Do not install `packages/*` as separate plugins.
@@ -45,9 +47,10 @@ Not available: creating/starting/stopping AVDs, snapshots, hardware config, MuMu
 
 ## Versioning
 
-The bundle and internal component sources are versioned together (`2.5.0`). Component rows are mounted by the root `cordis.patch.yml`; there is no per-component install or peer dependency. A third-party extension outside this repository can still declare `dsh-android-forge@^2.5.0` and call the public extension API.
+The bundle and internal component sources are versioned together (`2.5.1`). Component rows are mounted by the root `cordis.patch.yml`; there is no per-component install or peer dependency. A third-party extension outside this repository can still declare `dsh-android-forge@^2.5.1` and call the public extension API.
 
 See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator example.
+
 
 
 

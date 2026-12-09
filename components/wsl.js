@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/wsl/index.js'
+export { apply, name } from './wsl/index.js'
 

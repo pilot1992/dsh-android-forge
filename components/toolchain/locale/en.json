@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "JDK and Gradle",
+    "description": "Detect every JDK/Gradle on the machine, check compatibility, switch the active one, and download JDK 17/21 or a chosen Gradle. Without this row the core still probes the environment, but builds and tests cannot switch toolchains."
+  }
+}

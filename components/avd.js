@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/avd/index.js'
+export { apply, name } from './avd/index.js'
 

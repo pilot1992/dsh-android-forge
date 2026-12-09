@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="JDK and Gradle">
+  <circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+  <path d="M16 5v4M16 23v4M5 16h4M23 16h4M8.2 8.2l2.8 2.8M21 21l2.8 2.8M8.2 23.8 11 21M21 15l2.8-2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="m24 24 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

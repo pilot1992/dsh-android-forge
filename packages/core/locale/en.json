@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Android workshop",
-    "description": "Core package of the Android workshop for DeepSeek Harness: environment/SDK detection, adb and device listing, app install/launch, live screen and touch, screenshots/UI/logcat/files, performance profiling and JDWP debugging (17 tools). AVD lifecycle, APK build/signing, JDK/Gradle, MuMu and third-party emulator detection are separate optional packages (packages/avd, build, toolchain, mumu, external); install only what you need. Without them those actions report that the optional package is not installed.",
+    "title": "Android workshop core",
+    "description": "Core component of the Android workshop: environment/SDK detection, adb and device listing, app install/launch, live screen and touch, screenshots/UI/logcat/files, performance profiling and JDWP debugging (17 tools). AVD lifecycle, APK build/signing, JDK/Gradle, MuMu, third-party emulators, WSL2 runtime and App Studio are component rows in the same bundle; enable only what you need. When a row is disabled its actions report that the component is not loaded.",
     "detail": "docs/DETAIL.md"
   }
 }

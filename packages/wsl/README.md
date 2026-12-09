@@ -28,7 +28,7 @@ The component does **not** install WSL2, an Android SDK, an emulator or an AVD f
 Install the single plugin bundle, then enable the **WSL2 Android runtime** component row in DSH Plugin Manager:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.0/dsh-android-forge-2.5.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.1/dsh-android-forge-2.5.1.tgz --ignore-scripts
 ```
 
 Then:
@@ -44,5 +44,6 @@ Configuration is stored in `~/.dsh/android-forge/wsl.json` (override with `DSH_A
 ## Not implemented yet
 
 This is the runtime foundation. It does **not** include App Studio's visual comment workbench, scene checkpoint/restore, candidate handoff, Flutter/React Native adapters or the WebRTC/gRPC gateway. Those are separate optional packages on the roadmap; this package only runs a WSL emulator and makes it visible to the existing core device/stream/touch tools.
+
 
 

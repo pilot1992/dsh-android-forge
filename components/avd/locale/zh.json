@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AVD 模拟器",
+    "description": "创建、启动、停止和删除 Google AVD，管理快照与硬件参数（内存、摄像头、GPS、键盘、传感器、分辨率等）。依赖已安装的 Android emulator 和系统镜像；未启用时核心仍能连接已经运行的设备。"
+  }
+}

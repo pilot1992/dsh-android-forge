@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "APK 构建",
+    "description": "用真实 Gradle 工程或免 Gradle 的 quick 管线构建 APK，生成最小工程、打包 release 签名，并可一步安装/启动。构建需要本机 JDK 与 Gradle；未启用时核心仍可装现成 APK、看日志和调试。"
+  }
+}

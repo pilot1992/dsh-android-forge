@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Third-party emulators",
+    "description": "Detect LDPlayer, BlueStacks, Nox, Genymotion and Windows Subsystem for Android, connect their adb endpoints and show them in the device list. Detection and connect only; it does not guess commercial emulator launch commands. Without this row manual host:port endpoints still work."
+  }
+}

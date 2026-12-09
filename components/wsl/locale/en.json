@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WSL2 Android runtime",
+    "description": "Detect WSL2/KVM, store distribution and Android SDK/AVD/adb settings, start or stop a Linux emulator inside WSL, and bridge its adb endpoint to Windows. The user provides WSL2 and the Linux Android SDK; this component does not import a distribution or install the SDK."
+  }
+}

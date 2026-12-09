@@ -1,2 +1,2 @@
-export { apply, name } from '../packages/mumu/index.js'
+export { apply, name } from './mumu/index.js'
 

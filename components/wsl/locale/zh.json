@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WSL2 安卓运行时",
+    "description": "检测 WSL2/KVM、保存发行版和 Android SDK/AVD/adb 配置、在 WSL 里启动或停止 Linux emulator，并把 adb 端点接回 Windows。需要用户先安装 WSL2 和 Linux Android SDK；组件不自动导入发行版或安装 SDK。"
+  }
+}

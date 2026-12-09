@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "JDK 与 Gradle",
+    "description": "检测本机所有 JDK/Gradle、判断它们是否适配当前 Gradle、切换使用中的版本，并从官方源下载安装 JDK 17/21 或指定 Gradle。未启用时核心保留环境探测，但构建与测试无法切换工具链。"
+  }
+}

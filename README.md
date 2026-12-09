@@ -24,7 +24,7 @@ This repository is **one plugin bundle with multiple component rows**, not a col
 | `android-forge-wsl` | `packages/wsl` | WSL2 runtime detection/configuration, Linux emulator start/stop and host adb bridge |
 | `android-forge-appstudio` | `packages/appstudio` | project registry, candidate build/validate/promote, native debug-scene checkpoint/restore, comments, iteration prompts and a compact workbench page |
 
-The rows share one [`extension.js`](packages/core/extension.js) contract. Disabling a row removes its tools/services; it does not uninstall the bundle or affect the other rows. `packages/*` are internal source boundaries, not separate installable plugins.
+The rows share one [`extension.js`](packages/core/extension.js) contract. Disabling a row removes its tools/services; it does not uninstall the bundle or affect the other rows. `packages/*` are internal source boundaries, not separate installable plugins. Every row ships its own localized title/description and icon under `components/<row>/`.
 
 ### What the core row does without the other rows
 
@@ -51,7 +51,7 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 `dsh plugin add` accepts a release tarball URL, installs the plugin into the profile and adds its component rows to `dsh.profile.bundles`. There is one install command:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.0/dsh-android-forge-2.5.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.1/dsh-android-forge-2.5.1.tgz --ignore-scripts
 ```
 
 Then open **Settings → Plugins** and enable or disable the component rows you need. All rows ship in the same tarball; no separate download or install is required.
@@ -168,6 +168,7 @@ The plugin runs adb commands, injects touch through a bundled scrcpy server, ins
 ## License
 
 MIT — [LICENSE](LICENSE).
+
 
 
 

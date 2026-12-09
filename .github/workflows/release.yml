@@ -39,9 +39,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:GITHUB_REF_NAME
+          $version = $tag -replace '^v', ''
+          $notesPath = Join-Path $PWD 'release-notes.md'
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $pattern = "(?ms)^##\s+" + [regex]::Escape($version) + "\b.*?(?=^##\s+|\z)"
+          $section = [regex]::Match($changelog, $pattern).Value.Trim()
+          if ($section -eq '') { $section = "Release $tag" }
+          Set-Content $notesPath $section -Encoding utf8
+
           gh release view $tag 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --generate-notes --title $tag
+            gh release create $tag --title "dsh-android-forge $version" --notes-file $notesPath
+          } else {
+            gh release edit $tag --title "dsh-android-forge $version" --notes-file $notesPath
           }
           $files = (Get-ChildItem dist/*.tgz).FullName
           gh release upload $tag $files --clobber

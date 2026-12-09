@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MuMu emulators",
+    "description": "Detect MuMu instances, read UUID and adb ports, start/stop/connect them, and merge them into the core device list. Requires MuMu to be installed; without this row manual adb endpoints still work."
+  }
+}

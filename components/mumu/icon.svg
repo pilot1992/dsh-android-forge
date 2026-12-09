@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="MuMu emulator">
+  <rect x="5" y="5" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M10 25V12l8 8 8-8v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="27" cy="9" r="2" fill="currentColor" opacity=".35"/>
+</svg>

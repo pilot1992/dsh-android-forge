@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-mumu",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "MuMu emulator support for dsh-android-forge.",
   "type": "module",
   "main": "./index.js",
@@ -20,7 +20,7 @@
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.5.0"
+    "dsh-android-forge": "^2.5.1"
   },
   "files": [
     "index.js",

@@ -88,8 +88,10 @@ function makeComponent(manager, overrides = {}) {
 await check('the root suite is one plugin with one row per component', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(manifest.name, 'dsh-android-forge')
-  assert.equal(manifest.version, '2.5.0')
-  assert.equal(manifest.exports['./components/*'], './components/*.js')
+  assert.equal(manifest.version, '2.5.1')
+  assert.equal(manifest.exports['./components/avd'], './components/avd/index.js')
+  assert.equal(manifest.exports['./components/avd/locale/*.json'], './components/avd/locale/*.json')
+  assert.equal(manifest.exports['./components/avd/icon'], './components/avd/icon.svg')
   assert.equal(manifest.exports['./extension'], './packages/core/extension.js')
   assert.equal(manifest.dsh.manifestVersion, 1)
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
@@ -97,6 +99,9 @@ await check('the root suite is one plugin with one row per component', () => {
   for (const component of ['avd', 'build', 'toolchain', 'mumu', 'external', 'wsl', 'appstudio']) {
     assert.match(patch, new RegExp(`id:\\s*android-forge-${component}`))
     assert.match(patch, new RegExp(`name:\\s*dsh-android-forge/components/${component}`))
+    assert.equal(manifest.exports[`./components/${component}`], `./components/${component}/index.js`)
+    assert.equal(manifest.exports[`./components/${component}/locale/*.json`], `./components/${component}/locale/*.json`)
+    assert.equal(manifest.exports[`./components/${component}/icon`], `./components/${component}/icon.svg`)
   }
   assert.match(patch, /id:\s*android-forge\n/)
 })
@@ -114,17 +119,27 @@ await check('internal component packages are source, not separate bundles', asyn
   for (const [dir, name] of Object.entries(components)) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
     assert.equal(manifest.name, name)
-    assert.equal(manifest.version, '2.5.0')
+    assert.equal(manifest.version, '2.5.1')
     assert.equal(manifest.exports['.'], './index.js')
     assert.equal(manifest.dsh, undefined)
-    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.5.0')
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.5.1')
     if (dir === 'appstudio') assert.equal(manifest.exports['./client'], './client.js')
-    const wrapper = await import(`../components/${dir}.js`)
+    const wrapper = await import(`../components/${dir}/index.js`)
     assert.equal(typeof wrapper.apply, 'function')
     assert.equal(wrapper.name, name)
+    for (const locale of ['en', 'zh']) {
+      const meta = JSON.parse(readFileSync(new URL(`../components/${dir}/locale/${locale}.json`, import.meta.url), 'utf8')).meta
+      assert.ok(meta.title.length > 0, `${dir} ${locale} title`)
+      assert.ok(meta.description.length > 40, `${dir} ${locale} description`)
+    }
+    const icon = readFileSync(new URL(`../components/${dir}/icon.svg`, import.meta.url), 'utf8')
+    assert.match(icon, /^<svg\b/)
+    assert.ok(Buffer.byteLength(icon, 'utf8') < 256 * 1024)
+    assert.match(import.meta.resolve(`dsh-android-forge/components/${dir}/locale/en.json`), /locale[\\/]en\.json$/)
+    assert.match(import.meta.resolve(`dsh-android-forge/components/${dir}/icon`), /icon\.svg$/)
   }
   const core = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
-  assert.equal(core.version, '2.5.0')
+  assert.equal(core.version, '2.5.1')
   assert.equal(core.exports['./extension'], './extension.js')
   assert.equal(core.dsh, undefined)
 })
@@ -292,6 +307,7 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
 
 
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "App Studio",
+    "description": "Register Android Gradle projects, build/validate/promote candidates, read and write native debug scenes, collect click comments and generate iteration prompts; the workbench page shows the live screen, comments and candidate actions. Builds need the APK build row; scene restore needs the app's debug scene bridge."
+  }
+}

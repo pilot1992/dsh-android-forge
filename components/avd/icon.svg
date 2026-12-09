@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="AVD emulator">
+  <rect x="8" y="4.5" width="20" height="27" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M12 10h12M12 14.5h12M12 19h7" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+  <rect x="13" y="22" width="10" height="4.5" rx="1.2" fill="currentColor" opacity=".22"/>
+  <circle cx="18" cy="29.2" r="1.1" fill="currentColor"/>
+</svg>

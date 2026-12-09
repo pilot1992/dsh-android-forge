@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "安卓工坊",
-    "description": "DeepSeek Harness 的安卓工坊核心包：探测环境、列出 adb/AVD 设备、安装和启动应用、实时画面与触控、截图/UI/日志/文件、性能监测和 JDWP 调试，共 17 个工具。AVD 生命周期、APK 构建/签名、JDK/Gradle、MuMu 和第三方模拟器检测是独立的可选包（packages/avd、build、toolchain、mumu、external），按需安装；只装核心时这些动作会返回“可选包未安装”。",
+    "title": "安卓工坊核心",
+    "description": "安卓工坊的核心组件：探测环境、列出 adb/AVD 设备、安装和启动应用、实时画面与触控、截图/UI/日志/文件、性能监测和 JDWP 调试，共 17 个工具。AVD 生命周期、APK 构建/签名、JDK/Gradle、MuMu、第三方模拟器、WSL2 运行时和 App Studio 都是同一 bundle 里的组件行，按需启用；停用某行后对应动作会返回“组件未加载”。",
     "detail": "docs/DETAIL.zh.md"
   }
 }
