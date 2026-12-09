@@ -1768,7 +1768,8 @@ export function createTools(services) {
           result = retried
         }
         if (result.ok === true && wantsInstall) {
-          const apkPath = Array.isArray(result.apkPaths) && result.apkPaths.length > 0 ? result.apkPaths[0] : ''
+          const apks = Array.isArray(result.apkPaths) ? result.apkPaths : []
+          const apkPath = apks.find(item => !/-androidTest\.apk$/i.test(item)) ?? apks[0] ?? ''
           if (apkPath === '') {
             return { action, ...result, ok: false, install: { ok: false, message: '构建仍在后台运行，还没有可安装的 APK' } }
           }
