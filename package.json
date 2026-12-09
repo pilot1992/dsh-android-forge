@@ -76,5 +76,18 @@
   ],
   "scripts": {
     "test": "pwsh -File test/all.ps1"
-  }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "android",
+    "adb",
+    "avd",
+    "emulator",
+    "apk",
+    "gradle",
+    "wsl",
+    "app-studio",
+    "monorepo"
+  ]
 }
