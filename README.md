@@ -35,6 +35,23 @@ The core remains a useful adb + live-control + inspection + profiling component:
 
 It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover MuMu/third-party emulators while those component rows are disabled. Component-dependent tools answer with a readable "component not loaded" error instead of crashing.
 
+### Recommended row combinations
+
+There is still **one install**; the table only says which rows to enable in Plugin Manager. Rows not listed can stay off.
+
+| What you need | Enable rows | Notes |
+|---|---|---|
+| Control or automate an existing phone/emulator | `android-forge` | SDK/adb, install APKs, live screen, tap/text, logcat, files, performance, JDWP, `am` test APKs. No APK build or AVD lifecycle. |
+| Day-to-day Android development on a device you already start yourself | `android-forge` + `android-forge-build` + `android-forge-toolchain` | Build/install/launch and switch JDK/Gradle. Add AVD only if you want the plugin to create and boot Google emulators. |
+| Start a new app from scratch, all on this Windows machine | `android-forge` + `android-forge-avd` + `android-forge-build` + `android-forge-toolchain` | Full local loop: create/boot AVD, scaffold, quick/Gradle build, install, launch, inspect and iterate. |
+| MuMu user | `android-forge` + `android-forge-mumu` (+ `build`/`toolchain` if developing) | MuMu identity, UUID/adb port, start/stop/connect. `external` is not needed for MuMu alone. |
+| LDPlayer / BlueStacks / Nox / Genymotion / WSA | `android-forge` + `android-forge-external` (+ `build`/`toolchain` if developing) | Detection and adb connect only; the plugin does not guess commercial emulator launch commands. Add `mumu` too if you also use MuMu. |
+| Run the emulator inside WSL2 | `android-forge` + `android-forge-wsl` (+ `build`/`toolchain` if developing) | The WSL row detects/configures WSL2, starts the Linux emulator and bridges adb. WSL2, the Linux Android SDK and an AVD must be provided by the user. |
+| App Studio visual iteration | `android-forge` + `android-forge-appstudio` + `android-forge-build` + `android-forge-toolchain` (+ `wsl`/`avd` for the target device) | Project registry, candidates, scene checkpoints, comments and the workbench. The app needs the debug scene bridge; native adapter currently, Flutter/RN and automatic agent sessions are not yet included. |
+| Everything | all eight rows | Useful for exploring, but unnecessary on a machine with only one emulator source. |
+
+If you want to use the generic shell as a fallback, core-only can still write code and run a Gradle wrapper manually; the plugin itself will not provide build, AVD lifecycle or toolchain switching until the corresponding rows are enabled.
+
 ## Requirements
 
 | Item | Requirement |

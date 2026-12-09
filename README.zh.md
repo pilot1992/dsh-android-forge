@@ -32,6 +32,23 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 但核心不能创建/启动 AVD、不能构建/签名 APK、不能切换 JDK/Gradle、不会自动发现 MuMu/第三方模拟器。依赖这些能力的工具会返回“组件未加载”的可读错误，而不是崩溃。
 
+### 按需求选择组件组合
+
+仍然只安装一次；下表只是说在插件管理器里启用哪些行，没列出的行可以关掉。
+
+| 需求 | 建议启用的组件行 | 说明 |
+|---|---|---|
+| 只控制/自动化已经运行的真机或模拟器 | `android-forge` | SDK/adb、装现成 APK、实时画面、点按/输入、logcat、文件、性能、JDWP、`am` 跑测试 APK。不能构建 APK，也不能创建/启动 AVD。 |
+| 日常 Android 开发，设备由自己启动 | `android-forge` + `android-forge-build` + `android-forge-toolchain` | 有构建/安装/启动和 JDK/Gradle 切换。需要插件帮你创建 Google 模拟器时再加 AVD。 |
+| 从零开始做一个 app，全在本机完成 | `android-forge` + `android-forge-avd` + `android-forge-build` + `android-forge-toolchain` | 完整闭环：创建/启动 AVD、scaffold、quick/Gradle 构建、安装、启动、检查、迭代。 |
+| MuMu 用户 | `android-forge` + `android-forge-mumu`（开发时再加 `build`/`toolchain`） | MuMu 身份、UUID/adb 端口、启动/停止/连接。只用 MuMu 不需要 `external`。 |
+| LDPlayer / BlueStacks / Nox / Genymotion / WSA | `android-forge` + `android-forge-external`（开发时再加 `build`/`toolchain`） | 只做检测和 adb 连接，不猜商业模拟器的启动命令。如果也用 MuMu，再加 `mumu`。 |
+| 在 WSL2 里跑模拟器 | `android-forge` + `android-forge-wsl`（开发时再加 `build`/`toolchain`） | WSL 行负责检测/配置 WSL2、启动 Linux emulator、桥接 adb。WSL2、Linux Android SDK 和 AVD 由用户提供。 |
+| App Studio 视觉迭代 | `android-forge` + `android-forge-appstudio` + `android-forge-build` + `android-forge-toolchain`（目标设备在 WSL 时加 `wsl`，要建 Google AVD 时加 `avd`） | 项目登记、candidate、场景读写、评论和工作台。应用需要集成 debug scene bridge；目前是 native 适配器，Flutter/RN 和自动 agent session 还没做。 |
+| 全功能 | 8 个行全部启用 | 适合探索；只有一种模拟器来源的机器没必要全开。 |
+
+如果愿意用通用 shell 兜底，只开 core 也能写代码并手动跑 Gradle wrapper；但插件本身不会提供构建、AVD 生命周期或工具链切换，直到启用对应组件行。
+
 ## 状态
 
 - 版本 2.5.2，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
