@@ -51,7 +51,7 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 `dsh plugin add` accepts a release tarball URL, installs the plugin into the profile and adds its component rows to `dsh.profile.bundles`. There is one install command:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.1/dsh-android-forge-2.5.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.2/dsh-android-forge-2.5.2.tgz --ignore-scripts
 ```
 
 Then open **Settings → Plugins** and enable or disable the component rows you need. All rows ship in the same tarball; no separate download or install is required.
@@ -168,6 +168,7 @@ The plugin runs adb commands, injects touch through a bundled scrcpy server, ins
 ## License
 
 MIT — [LICENSE](LICENSE).
+
 
 
 

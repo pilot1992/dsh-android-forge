@@ -34,7 +34,7 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ## 状态
 
-- 版本 2.5.1，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
+- 版本 2.5.2，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
 - 核心没有运行时 npm 依赖；scrcpy server 作为 Apache-2.0 二进制随核心分发。
 - 这是本地开发工具：它会通过 adb 执行命令、注入触控、读写设备文件；请只对你信任的设备和项目启用。
 
@@ -76,7 +76,7 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 `dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并把插件 bundle 加入 `dsh.profile.bundles`。只有一个安装命令：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.1/dsh-android-forge-2.5.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.2/dsh-android-forge-2.5.2.tgz --ignore-scripts
 ```
 
 然后打开「设置 → 插件」，按需启用/停用组件行。所有组件都在同一个 tarball 里，不需要分别下载或安装。
@@ -183,6 +183,7 @@ CI 在 Windows 上跑单元测试子集和全部 JS 语法检查；真实设备/
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 
 
 

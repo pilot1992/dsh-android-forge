@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.2 — 2026-12-09
+
+- Fix `android_build action=describe` rendering Android Gradle plugin entries as `[object Object]`; it now prints the plugin name and version.
+- Keep the one-bundle component-row packaging and per-row metadata/icons from 2.5.1.
+
 ## 2.5.1 — 2026-12-09
 
 - Give every component row its own localized `meta.title` / `meta.description` and a distinct SVG icon (AVD, build, JDK/Gradle, MuMu, third-party emulators, WSL2, App Studio).

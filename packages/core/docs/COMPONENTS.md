@@ -45,9 +45,10 @@ Not available: creating/starting/stopping AVDs, snapshots, hardware config, MuMu
 
 ## Versioning
 
-The bundle and internal component sources are versioned together (`2.5.1`). Component rows are mounted by the root `cordis.patch.yml`; there is no per-component install or peer dependency. A third-party extension outside this repository can still declare `dsh-android-forge@^2.5.1` and call the public extension API.
+The bundle and internal component sources are versioned together (`2.5.2`). Component rows are mounted by the root `cordis.patch.yml`; there is no per-component install or peer dependency. A third-party extension outside this repository can still declare `dsh-android-forge@^2.5.2` and call the public extension API.
 
 See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator example.
+
 
 
 

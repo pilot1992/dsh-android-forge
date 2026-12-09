@@ -1609,7 +1609,11 @@ export function createTools(services) {
         if (action === 'describe') {
           const project = value.project ?? {}
           const plugin = Array.isArray(project.androidPlugin)
-            ? (project.androidPlugin.length === 0 ? '未检测到' : project.androidPlugin.join(', '))
+            ? (project.androidPlugin.length === 0
+                ? '未检测到'
+                : project.androidPlugin.map(entry => typeof entry === 'string'
+                    ? entry
+                    : `${entry?.plugin ?? entry?.name ?? 'unknown'}${entry?.version ? ` ${entry.version}` : ''}`).join(', '))
             : (project.androidPlugin || '未检测到')
           const gradleKind = project.gradleKind !== undefined ? `（${project.gradleKind}${project.gradleVersion ? ` ${project.gradleVersion}` : ''}）` : ''
           return text([

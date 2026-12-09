@@ -88,7 +88,7 @@ function makeComponent(manager, overrides = {}) {
 await check('the root suite is one plugin with one row per component', () => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(manifest.name, 'dsh-android-forge')
-  assert.equal(manifest.version, '2.5.1')
+  assert.equal(manifest.version, '2.5.2')
   assert.equal(manifest.exports['./components/avd'], './components/avd/index.js')
   assert.equal(manifest.exports['./components/avd/locale/*.json'], './components/avd/locale/*.json')
   assert.equal(manifest.exports['./components/avd/icon'], './components/avd/icon.svg')
@@ -119,10 +119,10 @@ await check('internal component packages are source, not separate bundles', asyn
   for (const [dir, name] of Object.entries(components)) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
     assert.equal(manifest.name, name)
-    assert.equal(manifest.version, '2.5.1')
+    assert.equal(manifest.version, '2.5.2')
     assert.equal(manifest.exports['.'], './index.js')
     assert.equal(manifest.dsh, undefined)
-    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.5.1')
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.5.2')
     if (dir === 'appstudio') assert.equal(manifest.exports['./client'], './client.js')
     const wrapper = await import(`../components/${dir}/index.js`)
     assert.equal(typeof wrapper.apply, 'function')
@@ -139,7 +139,7 @@ await check('internal component packages are source, not separate bundles', asyn
     assert.match(import.meta.resolve(`dsh-android-forge/components/${dir}/icon`), /icon\.svg$/)
   }
   const core = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
-  assert.equal(core.version, '2.5.1')
+  assert.equal(core.version, '2.5.2')
   assert.equal(core.exports['./extension'], './extension.js')
   assert.equal(core.dsh, undefined)
 })
@@ -307,6 +307,7 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
 
 
 

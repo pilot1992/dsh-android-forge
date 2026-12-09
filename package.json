@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "Android workshop for DeepSeek Harness: one plugin bundle with optional component rows for AVD, build, toolchain, MuMu, external emulators, WSL2 runtime and App Studio.",
   "type": "module",
   "main": "./packages/core/index.js",
