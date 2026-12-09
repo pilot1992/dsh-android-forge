@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 — 2026-12-09
+
+- Add optional `dsh-android-forge-wsl`: WSL2/KVM/SDK/AVD status, persisted configuration (`~/.dsh/android-forge/wsl.json`), emulator start/stop, host adb connect, explicit WSL command execution and emulator logs.
+- The WSL component is runtime-only: it does not install WSL2/SDK/AVD, and it does not include App Studio's visual comments, scene restore, candidate handoff, framework adapters or WebRTC/gRPC gateway.
+- Release workflow now packs the WSL package too.
+
 ## 2.1.0 — 2026-12-09
 
 - Gradle builds now support `install=true` / `launch=true`; the target device is resolved before the build, and a failed install/launch is reported separately from the build.

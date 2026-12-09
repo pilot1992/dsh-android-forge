@@ -1,0 +1,4 @@
+# Optional WSL2 runtime component for dsh-android-forge. Install the core package first.
+- insert:
+    - id: android-forge-wsl
+      name: dsh-android-forge-wsl

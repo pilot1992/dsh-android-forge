@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WSL2 Android runtime",
+    "description": "Runs an Android emulator inside WSL2 Linux and connects its adb endpoint to the Windows Android workshop. The user provides WSL2, a Linux Android SDK/emulator and an AVD; this component adds status, configuration, start/stop, connect and logs."
+  }
+}

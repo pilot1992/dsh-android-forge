@@ -15,6 +15,7 @@
 | Gradle build → install → launch in one call | ZSeven `android_build_run` | `android_build action=gradle install=true launch=true`, resolved before the build and implemented through our existing `apps.install`/`apps.launch` layer |
 | Tap an element and verify the expected text appeared or disappeared | ZSeven `android_tap_element` | `android_input action=tap_element` accepts `selector.expectText` / `selector.expectGone`, re-reads the hierarchy once and reports the check |
 | Per-component installability | appstudio, helper | six packages in one monorepo; core required, optional packages separate |
+| WSL2 runtime boundary | App Studio architecture | optional `packages/wsl` owns WSL detection/config/start/stop/adb bridge; the core and the future workbench stay separate |
 
 ## What we deliberately did not copy
 

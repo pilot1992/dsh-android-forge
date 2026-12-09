@@ -11,6 +11,7 @@ Optional packages live in the repository's `packages/` directory:
 - `dsh-android-forge-toolchain` — JDK/Gradle
 - `dsh-android-forge-mumu` — MuMu
 - `dsh-android-forge-external` — LDPlayer / BlueStacks / Nox / Genymotion / WSA
+- `dsh-android-forge-wsl` — WSL2 runtime detection, Linux emulator start/stop and host adb bridge
 
 See the repository [README](../../README.md), [component guide](../../docs/COMPONENTS.md), and [extension guide](../../docs/EXTENDING.md).
 

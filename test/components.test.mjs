@@ -87,7 +87,7 @@ function makeComponent(manager, overrides = {}) {
 
 await check('the core package exposes an extension API and only the core row', () => {
   const manifest = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.version, '2.1.0')
+  assert.equal(manifest.version, '2.2.0')
   assert.equal(manifest.exports['./extension'], './extension.js')
   assert.equal(manifest.dsh.manifestVersion, 1)
   assert.match(manifest.dsh.compatibility.dsh, />=0\.2\.0/)
@@ -105,16 +105,17 @@ await check('each optional component is its own bundle package', () => {
     toolchain: 'dsh-android-forge-toolchain',
     avd: 'dsh-android-forge-avd',
     build: 'dsh-android-forge-build',
+    wsl: 'dsh-android-forge-wsl',
   }
   for (const [dir, name] of Object.entries(components)) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
     assert.equal(manifest.name, name)
-    assert.equal(manifest.version, '2.1.0')
+    assert.equal(manifest.version, '2.2.0')
     assert.equal(manifest.exports['.'], './index.js')
     assert.equal(manifest.dsh.manifestVersion, 1)
     assert.match(manifest.dsh.compatibility.dsh, />=0\.2\.0/)
     assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
-    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.1.0')
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.2.0')
     const patch = readFileSync(new URL(`../packages/${dir}/cordis.patch.yml`, import.meta.url), 'utf8')
     assert.match(patch, new RegExp(`id:\\s*android-forge-${dir}`))
     assert.match(patch, new RegExp(`name:\\s*${name}`))
@@ -284,6 +285,7 @@ if (failed > 0) {
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
 
 
 

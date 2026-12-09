@@ -21,6 +21,7 @@ This repository is a monorepo. **The core is required; every other package is op
 | `dsh-android-forge-toolchain` | `packages/toolchain` | optional bundle | JDK/Gradle detection, downloads, switching |
 | `dsh-android-forge-mumu` | `packages/mumu` | optional bundle | MuMu instance detection, UUID/port identity, start/stop/connect |
 | `dsh-android-forge-external` | `packages/external` | optional bundle | detection/connect for LDPlayer, BlueStacks, Nox, Genymotion and WSA |
+| `dsh-android-forge-wsl` | `packages/wsl` | optional bundle | WSL2 runtime detection/configuration, Linux emulator start/stop and host adb bridge |
 
 The optional packages declare `dsh-android-forge` as a **peer dependency**: install the core first. They register into the core through the public [`extension.js`](packages/core/extension.js) API, so disabling one package only removes that capability; the rest keeps working.
 
@@ -49,17 +50,18 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 `dsh plugin add` accepts a release tarball URL, installs the package into the profile and adds it to `dsh.profile.bundles`. Install the core first:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-2.2.0.tgz --ignore-scripts
 ```
 
 Optional components are separate tarballs:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-avd-2.1.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-build-2.1.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-toolchain-2.1.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-mumu-2.1.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-external-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-avd-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-build-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-toolchain-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-mumu-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-external-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-wsl-2.2.0.tgz --ignore-scripts
 ```
 
 In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replace `desktop` with the profile you actually use. The tarballs contain no install scripts, hence `--ignore-scripts` is safe. Release assets are produced by the `release` workflow on every `v*` tag.
@@ -174,4 +176,5 @@ The plugin runs adb commands, injects touch through a bundled scrcpy server, ins
 ## License
 
 MIT — [LICENSE](LICENSE).
+
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WSL2 安卓运行时",
+    "description": "在 WSL2 Linux 里检测并启动 Android 模拟器，把 adb 端点接到 Windows 主机的安卓工坊。需要用户自己安装好 WSL2、Linux Android SDK、emulator 和 AVD；组件提供状态检查、配置、启动/停止、连接和日志。"
+  }
+}
