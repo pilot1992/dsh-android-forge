@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-12-09
+
+- Gradle builds now support `install=true` / `launch=true`; the target device is resolved before the build, and a failed install/launch is reported separately from the build.
+- `android_input action=tap_element` accepts `selector.expectText` / `selector.expectGone` and verifies the UI in the same call.
+- Manifest compatibility metadata and release-tarball installation (see `docs/REFERENCES.md` for clean-room provenance).
+- The release workflow packs core and optional packages on a `v*` tag.
+
 ## 2.0.1 — 2026-12-08
 
 - Fix the core package `exports` map to add `"."`, so DSH can import `dsh-android-forge` after the core moved to `packages/core`.

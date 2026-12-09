@@ -1068,13 +1068,15 @@ export function createTools(services) {
         selector: {
           type: 'object',
           additionalProperties: true,
-          description: 'tap_element / text 的目标：{text, desc, id, clazz, index}，text/desc/id 是「包含」匹配（不区分大小写），index 取第几个匹配（从 0 开始）。',
+          description: 'tap_element / text 的目标：{text, desc, id, clazz, index}，text/desc/id 是「包含」匹配（不区分大小写），index 取第几个匹配（从 0 开始）。tap_element 还接受 expectText / expectGone：点击后重新读一次界面，验证文字出现/消失。',
           properties: {
             text: { type: 'string' },
             desc: { type: 'string' },
             id: { type: 'string' },
             clazz: { type: 'string' },
             index: { type: 'integer' },
+            expectText: { type: 'string', description: '点击后界面里应该出现的文字（包含匹配）。' },
+            expectGone: { type: 'string', description: '点击后界面里应该消失的文字（包含匹配）。' },
           },
         },
       },
@@ -1097,7 +1099,7 @@ export function createTools(services) {
       render(args, value) {
         const action = value.action ?? args?.action ?? ''
         if (value.ok !== true) return text(value.message ?? '操作失败。')
-        if (action === 'tap_element' || action === 'tap_label') return text(`已点按 ${value.target ?? ''}（${value.x}, ${value.y}）。`)
+        if (action === 'tap_element' || action === 'tap_label') return text(value.message ?? `已点按 ${value.target ?? ''}（${value.x}, ${value.y}）。`)
         if (action === 'text') return text(value.message ?? '已输入文本。')
         return text(value.message ?? `${action} 完成。`)
       },
@@ -1262,13 +1264,43 @@ export function createTools(services) {
         }
         const center = node.center ?? { x: 0, y: 0 }
         const result = await adb.tap(serial, center.x, center.y, { signal: exec?.signal })
+        const expectText = typeof selector.expectText === 'string' ? selector.expectText.trim() : ''
+        const expectGone = typeof selector.expectGone === 'string' ? selector.expectGone.trim() : ''
+        if (expectText === '' && expectGone === '') {
+          return {
+            action,
+            ok: result.ok,
+            message: result.ok ? `已点按 ${nodeLabel(node)}` : oneLine(result.stderr),
+            x: Math.round(center.x),
+            y: Math.round(center.y),
+            target: nodeLabel(node),
+          }
+        }
+        // A tap is asynchronous for the app; give the frame a moment, then
+        // re-read the hierarchy. This turns "tap then check separately" into
+        // one tool call without guessing fixed UI text.
+        await new Promise(resolve => setTimeout(resolve, 350))
+        const after = await inspect.ui({ serial, mode: 'flat', includeOffscreen: false, maxNodes: 4000 })
+        const afterNodes = after.ok === true
+          ? (Array.isArray(after.nodes) ? after.nodes : flattenNodes(after.tree ?? after.nodes))
+          : []
+        const haystack = afterNodes.map(item => `${item.text ?? ''} ${item.desc ?? ''} ${item.contentDesc ?? ''}`).join('\n').toLowerCase()
+        const textSeen = expectText === '' ? true : haystack.includes(expectText.toLowerCase())
+        const goneSeen = expectGone === '' ? true : !haystack.includes(expectGone.toLowerCase())
+        const passed = result.ok && after.ok === true && textSeen && goneSeen
+        const expectations = []
+        if (expectText !== '') expectations.push(`${textSeen ? '出现' : '未出现'}「${expectText}」`)
+        if (expectGone !== '') expectations.push(`${goneSeen ? '已消失' : '仍在'}「${expectGone}」`)
         return {
           action,
-          ok: result.ok,
-          message: result.ok ? `已点按 ${nodeLabel(node)}` : oneLine(result.stderr),
+          ok: passed,
+          message: passed
+            ? `已点按 ${nodeLabel(node)}，验证通过：${expectations.join('，')}。`
+            : `已点按 ${nodeLabel(node)}，但验证失败：${expectations.join('，')}${after.ok === true ? '' : `（界面结构读取失败：${after.message ?? '未知原因'}）`}。`,
           x: Math.round(center.x),
           y: Math.round(center.y),
           target: nodeLabel(node),
+          expectation: { expectText, expectGone, textSeen, goneSeen, passed },
         }
       }
       return { action, ok: false, message: `不认识的操作「${action}」。` }
@@ -1510,7 +1542,7 @@ export function createTools(services) {
   // ---------------------------------------------------------------- android_build
   tools.push({
     name: 'android_build',
-    description: '构建 APK：action=quick 用 aapt2+javac(+kotlinc)+d8+apksigner 直接编译一个小工程（Java，或 Java+Kotlin 混合；不需要 Gradle，几秒钟出包，适合 agent 快速迭代），可加 install/launch 一步装到设备并启动。Kotlin 第一次构建会自动下载编译器（约 75 MB）。action=gradle 在真实项目里跑 Gradle 任务；action=scaffold 生成一个能直接跑的最小工程（template=quick/gradle/kotlin）；action=describe 看项目结构和 Gradle 环境。Gradle 需要 Gradle 支持的 JDK（8.x 一般 17/21，本机 JDK 太新会报 Unsupported class file major version，可在设置里指定 Java Home）；同时只能有一个 Gradle 构建在用默认 GRADLE_USER_HOME，并发的第二个会因锁失败。',
+    description: '构建 APK：action=quick 用 aapt2+javac(+kotlinc)+d8+apksigner 直接编译一个小工程（Java，或 Java+Kotlin 混合；不需要 Gradle，几秒钟出包，适合 agent 快速迭代），可加 install/launch 一步装到设备并启动。Kotlin 第一次构建会自动下载编译器（约 75 MB）。action=gradle 在真实项目里跑 Gradle 任务，同样支持 install/launch。action=scaffold 生成一个能直接跑的最小工程（template=quick/gradle/kotlin）；action=describe 看项目结构和 Gradle 环境。Gradle 需要 Gradle 支持的 JDK（8.x 一般 17/21，本机 JDK 太新会报 Unsupported class file major version，可在设置里指定 Java Home）；同时只能有一个 Gradle 构建在用默认 GRADLE_USER_HOME，并发的第二个会因锁失败。',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -1540,8 +1572,8 @@ export function createTools(services) {
         versionName: { type: 'string', description: 'scaffold 的 versionName。' },
         kotlin: { type: 'boolean', description: 'quick 构建是否编译 Kotlin（默认 true）。工程里有 .kt 却传 false 会直接失败，不会静默跳过 Kotlin 代码。' },
         kotlinVersion: { type: 'string', description: 'quick 构建用的 Kotlin 编译器版本（例如 2.1.20），省略用内置目录里的最新稳定版。' },
-        install: { type: 'boolean', description: 'quick 构建成功后直接安装到设备（需要设备在线）。' },
-        launch: { type: 'boolean', description: '安装后直接启动（隐含 install=true）。' },
+        install: { type: 'boolean', description: 'quick/gradle 构建成功后直接安装到设备（需要设备在线）。' },
+        launch: { type: 'boolean', description: '安装后直接启动（隐含 install=true，quick/gradle 都支持）。' },
         serial: { type: 'string', description: 'install/launch 的目标设备 serial（省略用默认设备）。' },
       },
     },
@@ -1683,6 +1715,20 @@ export function createTools(services) {
         const extraArgs = Array.isArray(args?.extraArgs) ? args.extraArgs : undefined
         const configuredHome = String(config.build.gradleUserHome ?? '')
         const baseEnv = configuredHome === '' ? undefined : { GRADLE_USER_HOME: configuredHome }
+        const wantsInstall = args?.install === true || args?.launch === true
+        // Resolve the device before a multi-minute Gradle build, not after it.
+        let installTarget
+        if (wantsInstall) {
+          installTarget = await devices.resolveRunning({ serial: String(args?.serial ?? '') })
+          if (installTarget.ok !== true) {
+            const candidates = Array.isArray(installTarget.candidates) ? installTarget.candidates : []
+            return {
+              action,
+              ok: false,
+              message: `没有可用设备可安装：${installTarget.error ?? installTarget.message ?? '没有在线设备'}${candidates.length === 0 ? '' : `\n候选：${candidates.join('；')}`}`,
+            }
+          }
+        }
         let result = await gradle.build({
           projectDir,
           tasks: tasksArg,
@@ -1720,6 +1766,42 @@ export function createTools(services) {
             }
           }
           result = retried
+        }
+        if (result.ok === true && wantsInstall) {
+          const apkPath = Array.isArray(result.apkPaths) && result.apkPaths.length > 0 ? result.apkPaths[0] : ''
+          if (apkPath === '') {
+            return { action, ...result, ok: false, install: { ok: false, message: '构建仍在后台运行，还没有可安装的 APK' } }
+          }
+          const target = installTarget
+          const installed = await apps.install(target.device.serial, apkPath, {
+            reinstall: true,
+            grant: settings.get().defaults.grantPermissions,
+            signal: exec?.signal,
+          })
+          result = {
+            ...result,
+            serial: target.device.serial,
+            install: { ok: installed.ok === true, message: installed.message ?? '', package: installed.package ?? '' },
+          }
+          if (installed.ok !== true) {
+            return { action, ...result, ok: false, message: `构建成功，安装失败：${installed.message ?? '未知错误'}` }
+          }
+          if (args?.launch === true) {
+            if (typeof installed.package !== 'string' || installed.package === '') {
+              return { action, ...result, ok: false, message: '安装成功，但没有解析出包名，无法自动启动；请用 android_app action=launch 指定包名。' }
+            }
+            const launched = await apps.launch(target.device.serial, installed.package, { wait: true })
+            result = {
+              ...result,
+              launch: { ok: launched.ok === true, message: launched.message ?? '', component: launched.component ?? '' },
+            }
+            if (launched.ok !== true) {
+              return { action, ...result, ok: false, message: `安装成功，启动失败：${launched.message ?? '未知错误'}` }
+            }
+            result.message = `${result.message}\n已安装并启动（${launched.component ?? installed.package}）。`
+          } else {
+            result.message = `${result.message}\n已安装到 ${target.device.serial}。`
+          }
         }
         return { action, ...result }
       }

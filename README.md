@@ -49,17 +49,17 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 `dsh plugin add` accepts a release tarball URL, installs the package into the profile and adds it to `dsh.profile.bundles`. Install the core first:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-2.1.0.tgz --ignore-scripts
 ```
 
 Optional components are separate tarballs:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-avd-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-build-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-toolchain-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-mumu-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-external-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-avd-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-build-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-toolchain-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-mumu-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-external-2.1.0.tgz --ignore-scripts
 ```
 
 In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replace `desktop` with the profile you actually use. The tarballs contain no install scripts, hence `--ignore-scripts` is safe. Release assets are produced by the `release` workflow on every `v*` tag.
@@ -151,6 +151,10 @@ Your package should be its own local DSH bundle with a `cordis.patch.yml` row. S
 - `vendor/scrcpy-server-5.0.1`: unmodified scrcpy 5.0.1 server (Apache-2.0), used for live touch/scroll injection. License and notice: `vendor/LICENSE.scrcpy`, `vendor/NOTICE.scrcpy`.
 - The plugin itself is MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## References
+
+The plugin was implemented clean-room against the DSH and Android APIs. Community plugins reviewed for behavior/packaging ideas — and what was adopted or deliberately not copied — are listed in [docs/REFERENCES.md](docs/REFERENCES.md).
+
 ## Development
 
 ```powershell
@@ -170,3 +174,4 @@ The plugin runs adb commands, injects touch through a bundled scrcpy server, ins
 ## License
 
 MIT — [LICENSE](LICENSE).
+

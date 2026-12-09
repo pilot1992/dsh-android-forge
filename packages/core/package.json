@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Core Android workshop for DeepSeek Harness: environment/SDK/adb, device control, live screen, app management, files, performance and debugging.",
   "type": "module",
   "main": "./index.js",

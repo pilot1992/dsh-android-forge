@@ -32,7 +32,7 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ## 状态
 
-- 版本 2.0.1，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
+- 版本 2.1.0，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
 - 核心没有运行时 npm 依赖；scrcpy server 作为 Apache-2.0 二进制随核心分发。
 - 这是本地开发工具：它会通过 adb 执行命令、注入触控、读写设备文件；请只对你信任的设备和项目启用。
 
@@ -74,17 +74,17 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 `dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并自动加入 `dsh.profile.bundles`。先装核心：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-2.1.0.tgz --ignore-scripts
 ```
 
 可选组件是独立的 tarball：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-avd-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-build-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-toolchain-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-mumu-2.0.1.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-external-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-avd-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-build-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-toolchain-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-mumu-2.1.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.1.0/dsh-android-forge-external-2.1.0.tgz --ignore-scripts
 ```
 
 DSH Desktop 的 CLI 在 `resources/runtime/cli/bin/dsh.cmd`；把 `desktop` 换成实际 profile。tarball 里没有安装脚本，所以 `--ignore-scripts` 是安全的。Release 资产由 `release` workflow 在每个 `v*` tag 自动生成。
@@ -154,6 +154,10 @@ git clone https://github.com/pilot1992/dsh-android-forge.git
 - 删除 AVD、清用户数据不可逆：页面上的这两个按钮有二次确认；agent 调用工具时没有确认对话框，应当先跟用户确认再执行。
 - Gradle 构建需要 Gradle 支持的 JDK（Gradle 8.x 一般 17/21）；本机若 JDK 太新会报 `Unsupported class file major version`，在设置里指定 Java Home 即可，快速构建不受影响。同一时间只能有一个 Gradle 构建使用默认 `GRADLE_USER_HOME`。
 
+## 参考与净室说明
+
+这个插件是对着 DSH 和 Android API 独立实现的。阅读过哪些社区插件、采用了哪些行为/打包思路、哪些刻意没有搬，见 [docs/REFERENCES.md](docs/REFERENCES.md)。
+
 ## 测试
 
 先安装工作区链接（根目录）：
@@ -185,6 +189,7 @@ CI 在 Windows 上跑单元测试子集和全部 JS 语法检查；真实设备/
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 
 
 
