@@ -26,8 +26,13 @@
     "dsh-android-forge": "file:../core"
   },
   "dsh": {
+    "manifestVersion": 1,
+    "name": "android-forge-mumu",
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.2"
     }
   },
   "files": [
@@ -43,5 +48,8 @@
     "dsh-android-forge": {
       "optional": true
     }
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2"
   }
 }

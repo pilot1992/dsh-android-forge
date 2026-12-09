@@ -1,0 +1,51 @@
+name: Release assets
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install workspace links
+        run: npm install --no-package-lock --ignore-scripts
+
+      - name: Pack packages
+        shell: pwsh
+        run: |
+          $dist = Join-Path $PWD 'dist'
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          foreach ($pkg in @('core', 'avd', 'build', 'toolchain', 'mumu', 'external')) {
+            Push-Location "packages/$pkg"
+            npm pack --pack-destination $dist
+            if ($LASTEXITCODE -ne 0) { throw "npm pack failed: $pkg" }
+            Pop-Location
+          }
+          Get-ChildItem $dist | Select-Object Name, Length
+
+      - name: Publish release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --generate-notes --title $tag
+          }
+          $files = (Get-ChildItem dist/*.tgz).FullName
+          gh release upload $tag $files --clobber

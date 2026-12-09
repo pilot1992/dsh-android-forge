@@ -15,7 +15,7 @@
     "url": "https://github.com/pilot1992/dsh-android-forge/issues"
   },
   "engines": {
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
+    "dsh": ">=0.2.0-rc.2"
   },
   "exports": {
     ".": "./index.js",
@@ -49,12 +49,17 @@
     "gradle"
   ],
   "dsh": {
+    "manifestVersion": 1,
+    "name": "android-forge",
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "client": {
       "platform": "web",
       "immediately": true
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.2"
     }
   }
 }

@@ -44,6 +44,28 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 
 ## Install
 
+### One command from the GitHub release
+
+`dsh plugin add` accepts a release tarball URL, installs the package into the profile and adds it to `dsh.profile.bundles`. Install the core first:
+
+```powershell
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-2.0.1.tgz --ignore-scripts
+```
+
+Optional components are separate tarballs:
+
+```powershell
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-avd-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-build-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-toolchain-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-mumu-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-external-2.0.1.tgz --ignore-scripts
+```
+
+In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replace `desktop` with the profile you actually use. The tarballs contain no install scripts, hence `--ignore-scripts` is safe. Release assets are produced by the `release` workflow on every `v*` tag.
+
+### From a local clone
+
 ```powershell
 git clone https://github.com/pilot1992/dsh-android-forge.git
 ```
@@ -52,7 +74,7 @@ git clone https://github.com/pilot1992/dsh-android-forge.git
 2. Install any optional packages the same way, pointing at `packages/avd`, `packages/build`, etc. Install the core first.
 3. Reload the core after changing Host code.
 
-The packages are not published to npm; installing from the cloned directories is the supported path. `git pull` then reload to upgrade.
+The packages are not published to npm; the release tarballs or cloned directories are the supported paths. `git pull` then reload to upgrade.
 
 ## Quick start
 

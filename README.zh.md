@@ -69,6 +69,28 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ## 安装
 
+### 从 GitHub Release 一键安装
+
+`dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并自动加入 `dsh.profile.bundles`。先装核心：
+
+```powershell
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-2.0.1.tgz --ignore-scripts
+```
+
+可选组件是独立的 tarball：
+
+```powershell
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-avd-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-build-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-toolchain-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-mumu-2.0.1.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.0.1/dsh-android-forge-external-2.0.1.tgz --ignore-scripts
+```
+
+DSH Desktop 的 CLI 在 `resources/runtime/cli/bin/dsh.cmd`；把 `desktop` 换成实际 profile。tarball 里没有安装脚本，所以 `--ignore-scripts` 是安全的。Release 资产由 `release` workflow 在每个 `v*` tag 自动生成。
+
+### 从本地 clone 安装
+
 ```powershell
 git clone https://github.com/pilot1992/dsh-android-forge.git
 ```
@@ -77,7 +99,7 @@ git clone https://github.com/pilot1992/dsh-android-forge.git
 2. 需要模拟器/构建/工具链时，再按需安装 `packages/avd`、`packages/build`、`packages/toolchain`、`packages/mumu`、`packages/external` 中对应的目录。先装核心。
 3. 装好后打开右侧边栏的「安卓」页签，或左侧「安卓工坊」页。
 
-这些包没有发布到 npm；从 clone 下来的目录安装即可。升级时 `git pull` 后重新加载插件。
+这些包没有发布到 npm；Release tarball 或从 clone 目录安装都可以。升级时 `git pull` 后重新加载插件。
 
 ## 快速开始
 
