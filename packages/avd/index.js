@@ -8,7 +8,7 @@
  * @module dsh-android-forge-avd
  */
 
-import { clearComponentService, onHostReady, setComponentService } from 'dsh-android-forge/extension'
+import { clearComponentService, onHostReady, setComponentService } from '../core/extension.js'
 import { createAvdManager } from './avd.js'
 import { createEmulator } from './emulator.js'
 
@@ -101,3 +101,4 @@ export function apply(ctx) {
     }
   }, 'android-forge-avd: service registration')
 }
+

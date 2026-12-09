@@ -1,4 +1,0 @@
-# Optional component for dsh-android-forge. Install the core package first.
-- insert:
-    - id: android-forge-toolchain
-      name: dsh-android-forge-toolchain

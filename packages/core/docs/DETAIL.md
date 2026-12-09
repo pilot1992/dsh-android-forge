@@ -2,24 +2,26 @@
 
 「Android workshop」 wires Google's Android toolchain into DeepSeek Harness: a session can probe the environment, connect devices, install and drive apps, read the screen and logcat, and opt into emulator, build, toolchain and third-party emulator support.
 
-## Packages
+## Components
 
-The core package is required; every other package is optional and installed separately.
+`dsh-android-forge` is one bundle with component rows; the core row is required and the rest can be enabled or disabled in Plugin Manager.
 
-| Package / directory | Responsibility | When not installed |
+| Component row | Responsibility | When disabled |
 |---|---|---|
-| `dsh-android-forge` (`packages/core`) | Shared services, 17 tools, routes, sidebar, right-sidebar Android tab, settings, adb/devices/apps/screen/input/logcat/files/performance/debugging | The whole plugin is unavailable |
-| `dsh-android-forge-avd` (`packages/avd`) | AVD definitions, emulator process, snapshots, hardware config | AVD/emulator actions report the optional package is missing |
-| `dsh-android-forge-build` (`packages/build`) | Gradle / quick / scaffold / signing | Build and signing report the optional package is missing |
-| `dsh-android-forge-toolchain` (`packages/toolchain`) | JDK/Gradle detection, install and switching | Toolchain tools report the optional package is missing |
-| `dsh-android-forge-mumu` (`packages/mumu`) | MuMu detection, instance identity, start/stop/connect | MuMu instances disappear; other devices are unaffected |
-| `dsh-android-forge-external` (`packages/external`) | LDPlayer / BlueStacks / Nox / Genymotion / WSA detection and connect | Those emulators are not discovered; manual endpoints still work |
+| `android-forge` (`packages/core`) | Shared services, 17 tools, routes, sidebar, right-sidebar Android tab, settings, adb/devices/apps/screen/input/logcat/files/performance/debugging | The whole plugin is unavailable |
+| `android-forge-avd` (`packages/avd`) | AVD definitions, emulator process, snapshots, hardware config | AVD/emulator actions report the component is not loaded |
+| `android-forge-build` (`packages/build`) | Gradle / quick / scaffold / signing | Build and signing report the component is not loaded |
+| `android-forge-toolchain` (`packages/toolchain`) | JDK/Gradle detection, install and switching | Toolchain tools report the component is not loaded |
+| `android-forge-mumu` (`packages/mumu`) | MuMu detection, instance identity, start/stop/connect | MuMu instances disappear; other devices are unaffected |
+| `android-forge-external` (`packages/external`) | LDPlayer / BlueStacks / Nox / Genymotion / WSA detection and connect | Those emulators are not discovered; manual endpoints still work |
+| `android-forge-wsl` (`packages/wsl`) | WSL2 runtime detection/configuration, Linux emulator start/stop and host adb bridge | WSL actions report the component is not loaded |
+| `android-forge-appstudio` (`packages/appstudio`) | Project registry, candidate build/validate/promote, native scene checkpoint/restore, comments and iteration prompts | App Studio tools report the component is not loaded |
 
-With the core alone you still get adb, app install/launch, live screen/touch, screenshots/UI, logcat, files, performance and debugging. You cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle or auto-discover MuMu/third-party emulators. Full details are in `docs/COMPONENTS.md`; extension authors should read `docs/EXTENDING.md`.
+With only the core row you still get adb, app install/launch, live screen/touch, screenshots/UI, logcat, files, performance and debugging. You cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, auto-discover MuMu/third-party emulators or use WSL/App Studio. Full details are in `docs/COMPONENTS.md`.
 
 ## What it does
 
-The following capabilities come from the core plus whichever optional packages are installed.
+The following capabilities come from the core plus whichever component rows are enabled.
 
 - **Environment and toolchains**: finds the SDK (`ANDROID_HOME`, registry, common folders), platform-tools, build-tools, platforms, system images, cmdline-tools, the `android` CLI, JDK and Gradle, and says what is missing and how to fix it. Lists every JDK/Gradle on the machine (version, vendor, whether it fits the current Gradle), switches between them, and downloads/installs JDK 17/21 (Adoptium or Microsoft mirror) or a chosen Gradle from services.gradle.org — with HTTP range resume.
 - **Emulators**: create AVDs from installed images, start (headless, cold boot, wipe data, **boot from a snapshot**), wait for boot, stop, delete and wipe; read and edit hardware config (RAM, heap, cameras, GPS, keyboard, mic, sensors, data partition, device frame, GPU) with a restart hint; save/load/delete snapshots (save ≈3.5 s, snapshot boot ≈8 s vs ≈60 s cold boot).
@@ -51,4 +53,5 @@ The following capabilities come from the core plus whichever optional packages a
 - Gradle builds need a JDK Gradle accepts (17–23 for 8.x/9.x); a too-new JDK fails with `Unsupported class file major version` and is fixed by switching in the Toolchain page.
 - Signing passwords are stored in plain text in the settings file unless the environment-variable fields are used.
 - Windows only for now.
+
 

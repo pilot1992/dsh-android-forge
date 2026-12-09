@@ -23,17 +23,13 @@ jobs:
       - name: Install workspace links
         run: npm install --no-package-lock --ignore-scripts
 
-      - name: Pack packages
+      - name: Pack the plugin bundle
         shell: pwsh
         run: |
           $dist = Join-Path $PWD 'dist'
           New-Item -ItemType Directory -Force $dist | Out-Null
-          foreach ($pkg in @('core', 'avd', 'build', 'toolchain', 'mumu', 'external', 'wsl', 'appstudio')) {
-            Push-Location "packages/$pkg"
-            npm pack --pack-destination $dist
-            if ($LASTEXITCODE -ne 0) { throw "npm pack failed: $pkg" }
-            Pop-Location
-          }
+          npm pack --pack-destination $dist
+          if ($LASTEXITCODE -ne 0) { throw 'npm pack failed' }
           Get-ChildItem $dist | Select-Object Name, Length
 
       - name: Publish release assets

@@ -8,7 +8,7 @@
  * @module dsh-android-forge-wsl
  */
 
-import { clearComponentService, onHostReady, setComponentService } from 'dsh-android-forge/extension'
+import { clearComponentService, onHostReady, setComponentService } from '../core/extension.js'
 import { createWslRuntime } from './wsl.js'
 import { createWslTools } from './tools.js'
 
@@ -44,3 +44,4 @@ export function apply(ctx) {
     }
   })
 }
+

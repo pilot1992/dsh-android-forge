@@ -12,8 +12,8 @@
 import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import { JAVA_ENV, runProcess } from 'dsh-android-forge/lib/process.js'
-import { oneLine } from 'dsh-android-forge/lib/util.js'
+import { JAVA_ENV, runProcess } from '../core/lib/process.js'
+import { oneLine } from '../core/lib/util.js'
 
 /** Alias used when the user does not name one. */
 export const DEFAULT_ALIAS = 'androidforge'
@@ -184,5 +184,6 @@ export function createSigning(services) {
 
   return { current, generate, describe, material, resolvePassword }
 }
+
 
 

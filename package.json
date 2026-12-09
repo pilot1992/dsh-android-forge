@@ -1,14 +1,15 @@
 {
-  "name": "dsh-android-forge-monorepo",
-  "version": "2.4.0",
-  "private": true,
-  "description": "Monorepo for the Android workshop: core plus optional AVD, build, toolchain, MuMu and third-party emulator packages.",
+  "name": "dsh-android-forge",
+  "version": "2.5.0",
+  "description": "Android workshop for DeepSeek Harness: one plugin bundle with optional component rows for AVD, build, toolchain, MuMu, external emulators, WSL2 runtime and App Studio.",
   "type": "module",
+  "main": "./packages/core/index.js",
   "workspaces": [
     "packages/*"
   ],
   "license": "MIT",
   "author": "pilot1992",
+  "icon": "./packages/core/icon.svg",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pilot1992/dsh-android-forge.git"
@@ -17,6 +18,42 @@
   "bugs": {
     "url": "https://github.com/pilot1992/dsh-android-forge/issues"
   },
+  "exports": {
+    ".": "./packages/core/index.js",
+    "./client": "./packages/core/client.js",
+    "./extension": "./packages/core/extension.js",
+    "./lib/*": "./packages/core/lib/*",
+    "./locale/*.json": "./packages/core/locale/*.json",
+    "./icon": "./packages/core/icon.svg",
+    "./components/*": "./components/*.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "name": "android-forge",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.2"
+    }
+  },
+  "files": [
+    "packages",
+    "components",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
   "scripts": {
     "test": "pwsh -File test/all.ps1"
   }

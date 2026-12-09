@@ -8,7 +8,7 @@
  * @module dsh-android-forge-mumu
  */
 
-import { registerExternalComponent } from 'dsh-android-forge/extension'
+import { registerExternalComponent } from '../core/extension.js'
 import { MUMU_FAMILY, createMuMuComponent } from './mumu.js'
 
 /** Stable Cordis plugin name. */
@@ -25,3 +25,4 @@ export function apply(ctx) {
     'android-forge-mumu: component registration',
   )
 }
+

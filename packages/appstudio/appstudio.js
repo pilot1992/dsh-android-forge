@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
 import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
-import { oneLine, sleep } from 'dsh-android-forge/lib/util.js'
+import { oneLine, sleep } from '../core/lib/util.js'
 
 const SCENE_FILE = 'files/appstudio-scene.json'
 const RESUME_FILE = 'files/appstudio-resume.json'
@@ -532,5 +532,6 @@ export function createAppStudio(options = {}) {
     dispose,
   }
 }
+
 
 

@@ -59,8 +59,8 @@ import { get as httpsGet } from 'node:https'
 import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { JAVA_ENV, resolveExecutable, runProcess } from 'dsh-android-forge/lib/process.js'
-import { cleanJson, formatBytes, formatDuration, oneLine, shortId } from 'dsh-android-forge/lib/util.js'
+import { JAVA_ENV, resolveExecutable, runProcess } from '../core/lib/process.js'
+import { cleanJson, formatBytes, formatDuration, oneLine, shortId } from '../core/lib/util.js'
 
 // ---------------------------------------------------------------------------
 // Fixed catalog
@@ -1510,5 +1510,6 @@ export function createKotlinToolchain(options = {}) {
 
   return { ensureCompiler, compile, status }
 }
+
 
 

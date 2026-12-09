@@ -11,29 +11,29 @@ English | [中文](README.zh.md)
 
 ## Packages
 
-This repository is a monorepo. **The core is required; every other package is optional and installed separately.** Install only the pieces you need.
+This repository is **one plugin bundle with multiple component rows**, not a collection of separately installed plugins. Install the bundle once; enable or disable each component row in DSH Plugin Manager.
 
-| Package | Directory | Installed as | What it adds |
-|---|---|---|---|
-| `dsh-android-forge` | `packages/core` | required core bundle | 17 agent tools, left workshop page, right-sidebar Android tab, settings, adb/device/app/screen/input/logcat/files/performance/debugging |
-| `dsh-android-forge-avd` | `packages/avd` | optional bundle | create/start/stop AVDs, snapshots, hardware config, emulator lifecycle |
-| `dsh-android-forge-build` | `packages/build` | optional bundle | Gradle builds, Gradle-free quick builds, scaffolding, release keystores and signing |
-| `dsh-android-forge-toolchain` | `packages/toolchain` | optional bundle | JDK/Gradle detection, downloads, switching |
-| `dsh-android-forge-mumu` | `packages/mumu` | optional bundle | MuMu instance detection, UUID/port identity, start/stop/connect |
-| `dsh-android-forge-external` | `packages/external` | optional bundle | detection/connect for LDPlayer, BlueStacks, Nox, Genymotion and WSA |
-| `dsh-android-forge-wsl` | `packages/wsl` | optional bundle | WSL2 runtime detection/configuration, Linux emulator start/stop and host adb bridge |
-| `dsh-android-forge-appstudio` | `packages/appstudio` | optional bundle | project registry, candidate build/validate/promote, native debug-scene checkpoint/restore, click comments, iteration prompts and a compact workbench page |
+| Component row | Source | What it adds |
+|---|---|---|
+| `android-forge` | `packages/core` | required core: 17 tools, left workshop page, right-sidebar Android tab, settings, adb/device/app/screen/input/logcat/files/performance/debugging |
+| `android-forge-avd` | `packages/avd` | create/start/stop AVDs, snapshots, hardware config, emulator lifecycle |
+| `android-forge-build` | `packages/build` | Gradle builds, Gradle-free quick builds, scaffolding, release keystores and signing |
+| `android-forge-toolchain` | `packages/toolchain` | JDK/Gradle detection, downloads, switching |
+| `android-forge-mumu` | `packages/mumu` | MuMu instance detection, UUID/port identity, start/stop/connect |
+| `android-forge-external` | `packages/external` | detection/connect for LDPlayer, BlueStacks, Nox, Genymotion and WSA |
+| `android-forge-wsl` | `packages/wsl` | WSL2 runtime detection/configuration, Linux emulator start/stop and host adb bridge |
+| `android-forge-appstudio` | `packages/appstudio` | project registry, candidate build/validate/promote, native debug-scene checkpoint/restore, comments, iteration prompts and a compact workbench page |
 
-The optional packages declare `dsh-android-forge` as a **peer dependency**: install the core first. They register into the core through the public [`extension.js`](packages/core/extension.js) API, so disabling one package only removes that capability; the rest keeps working.
+The rows share one [`extension.js`](packages/core/extension.js) contract. Disabling a row removes its tools/services; it does not uninstall the bundle or affect the other rows. `packages/*` are internal source boundaries, not separate installable plugins.
 
-### What the core still does without optional packages
+### What the core row does without the other rows
 
-The core remains a useful adb + live-control + inspection + profiling plugin:
+The core remains a useful adb + live-control + inspection + profiling component:
 
 - environment/SDK/adb/device listing, app install/launch/uninstall, screen/UI/recording, touch/pinch input, logcat, device files, performance snapshots/traces, JDWP debugging, manual test APKs;
 - the right-sidebar live screen and the left workshop page, for devices that already exist.
 
-It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover MuMu/third-party emulators unless the corresponding optional package is installed. Component-dependent tools answer with a readable "package not loaded" error instead of crashing.
+It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover MuMu/third-party emulators while those component rows are disabled. Component-dependent tools answer with a readable "component not loaded" error instead of crashing.
 
 ## Requirements
 
@@ -48,25 +48,15 @@ It cannot create/boot AVDs, build/sign APKs, switch JDK/Gradle, or auto-discover
 
 ### One command from the GitHub release
 
-`dsh plugin add` accepts a release tarball URL, installs the package into the profile and adds it to `dsh.profile.bundles`. Install the core first:
+`dsh plugin add` accepts a release tarball URL, installs the plugin into the profile and adds its component rows to `dsh.profile.bundles`. There is one install command:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-2.4.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.0/dsh-android-forge-2.5.0.tgz --ignore-scripts
 ```
 
-Optional components are separate tarballs:
+Then open **Settings → Plugins** and enable or disable the component rows you need. All rows ship in the same tarball; no separate download or install is required.
 
-```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-avd-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-build-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-toolchain-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-mumu-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-external-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-wsl-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-appstudio-2.4.0.tgz --ignore-scripts
-```
-
-In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replace `desktop` with the profile you actually use. The tarballs contain no install scripts, hence `--ignore-scripts` is safe. Release assets are produced by the `release` workflow on every `v*` tag.
+In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replace `desktop` with the profile you actually use. The tarball contains no install scripts, hence `--ignore-scripts` is safe. Release assets are produced by the `release` workflow on every `v*` tag.
 
 ### From a local clone
 
@@ -74,19 +64,19 @@ In DSH Desktop the bundled CLI is at `resources/runtime/cli/bin/dsh.cmd`. Replac
 git clone https://github.com/pilot1992/dsh-android-forge.git
 ```
 
-1. In DSH open **Settings → Plugins**, choose **Install local plugin**, and point it at `packages/core`. This installs `dsh-android-forge` (core).
-2. Install any optional packages the same way, pointing at `packages/avd`, `packages/build`, etc. Install the core first.
-3. Reload the core after changing Host code.
+1. In DSH open **Settings → Plugins**, choose **Install local plugin**, and point it at the repository root. This installs the single `dsh-android-forge` bundle.
+2. Enable or disable component rows in Plugin Manager.
+3. Reload the plugin after changing Host code.
 
-The packages are not published to npm; the release tarballs or cloned directories are the supported paths. `git pull` then reload to upgrade.
+The bundle is not published to npm; the release tarball or cloned directory is the supported install path. `git pull` then reload to upgrade.
 
 ## Quick start
 
 1. `android_env` — confirm SDK, adb, emulator, build-tools and JDK/Gradle.
 2. No system image? `android_sdk action=install packages=["system-images;android-35;google_apis;x86_64"]` (background task; wait with `android_task`).
-3. Install `dsh-android-forge-avd`, then `android_avd action=create name=demo image=android-35` and `android_emulator action=start avd=demo`.
+3. Enable the **AVD** component row, then `android_avd action=create name=demo image=android-35` and `android_emulator action=start avd=demo`.
 4. Open the right-sidebar **Android** tab and tap/drag directly, or use `android_app action=install` and `action=launch`.
-5. Install `dsh-android-forge-build` for `android_build action=scaffold` → `action=quick install=true launch=true` — a few seconds from source to a running app.
+5. Enable the **Build** component row for `android_build action=scaffold` → `action=quick install=true launch=true` — a few seconds from source to a running app.
 
 ## Tools (core)
 
@@ -178,6 +168,7 @@ The plugin runs adb commands, injects touch through a bundled scrcpy server, ins
 ## License
 
 MIT — [LICENSE](LICENSE).
+
 
 
 

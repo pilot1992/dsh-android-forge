@@ -8,7 +8,7 @@
  * @module dsh-android-forge-external
  */
 
-import { registerExternalComponent } from 'dsh-android-forge/extension'
+import { registerExternalComponent } from '../core/extension.js'
 import { GENERIC_FAMILIES, createGenericExternalComponent } from './external-emulators.js'
 
 /** Stable Cordis plugin name. */
@@ -25,3 +25,4 @@ export function apply(ctx) {
     return () => { for (const remove of removers) remove() }
   }, 'android-forge-external: component registration')
 }
+

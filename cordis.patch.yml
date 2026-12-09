@@ -1,0 +1,19 @@
+# One plugin bundle, multiple component rows. Disable a component in Plugin
+# Manager to remove its tools/services; the core row is required.
+- insert:
+    - id: android-forge
+      name: dsh-android-forge
+    - id: android-forge-avd
+      name: dsh-android-forge/components/avd
+    - id: android-forge-build
+      name: dsh-android-forge/components/build
+    - id: android-forge-toolchain
+      name: dsh-android-forge/components/toolchain
+    - id: android-forge-mumu
+      name: dsh-android-forge/components/mumu
+    - id: android-forge-external
+      name: dsh-android-forge/components/external
+    - id: android-forge-wsl
+      name: dsh-android-forge/components/wsl
+    - id: android-forge-appstudio
+      name: dsh-android-forge/components/appstudio

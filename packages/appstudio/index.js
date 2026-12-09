@@ -9,7 +9,7 @@
  * @module dsh-android-forge-appstudio
  */
 
-import { clearComponentService, getComponentService, onHostReady, setComponentService } from 'dsh-android-forge/extension'
+import { clearComponentService, getComponentService, onHostReady, setComponentService } from '../core/extension.js'
 import { createAppStudio } from './appstudio.js'
 import { createAppStudioRoutes } from './routes.js'
 import { createAppStudioTools } from './tools.js'
@@ -56,3 +56,4 @@ export function apply(ctx) {
     }
   })
 }
+

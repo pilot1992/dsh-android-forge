@@ -8,7 +8,7 @@
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not (Test-Path (Join-Path $root 'node_modules\dsh-android-forge'))) {
+if (-not (Test-Path (Join-Path $root 'node_modules\dsh-android-forge-core'))) {
   Write-Host 'Workspace links are missing. Run `npm install --no-package-lock` in the repository root first.' -ForegroundColor Yellow
   exit 1
 }
@@ -30,3 +30,4 @@ if ($failed.Count -gt 0) {
 }
 Write-Host "ALL TEST FILES PASSED ($($files.Count) files)" -ForegroundColor Green
 exit 0
+

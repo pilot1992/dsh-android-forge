@@ -34,9 +34,9 @@
 import { existsSync } from 'node:fs'
 import { readFile, rename, rm, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { AVD_DATA_FILES, parseIni, primaryAvdHome, scanAvdFiles } from 'dsh-android-forge/lib/avd-files.js'
-import { oneLineOrEmpty, runProcess } from 'dsh-android-forge/lib/process.js'
-import { clampInt, oneLine } from 'dsh-android-forge/lib/util.js'
+import { AVD_DATA_FILES, parseIni, primaryAvdHome, scanAvdFiles } from '../core/lib/avd-files.js'
+import { oneLineOrEmpty, runProcess } from '../core/lib/process.js'
+import { clampInt, oneLine } from '../core/lib/util.js'
 
 /** AVD names the emulator tool itself accepts. */
 export const AVD_NAME_PATTERN = /^[A-Za-z0-9._-]{1,64}$/
@@ -1114,6 +1114,7 @@ export function createAvdManager(options) {
     },
   }
 }
+
 
 
 

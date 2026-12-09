@@ -1,26 +1,26 @@
-# Packages and components
+# Plugin components
 
-`dsh-android-forge` is a monorepo: a required core bundle plus optional component bundles. **Installing the core does not install the optional packages.**
+`dsh-android-forge` is **one installable plugin bundle** with multiple component rows. The bundle's [`cordis.patch.yml`](../cordis.patch.yml) mounts every row; DSH Plugin Manager can enable or disable each row independently. The `packages/*` directories are internal source boundaries, not separately installed plugins.
 
-| Package | Directory | Required? | Role |
+| Component row | Source | Required? | Role |
 |---|---|---|---|
-| `dsh-android-forge` | `packages/core` | yes | shared services, 17 tools, routes, left workshop, right Android tab, settings, adb/app/screen/input/logcat/files/performance/debug |
-| `dsh-android-forge-avd` | `packages/avd` | no | AVD definitions, emulator lifecycle, snapshots, hardware config |
-| `dsh-android-forge-build` | `packages/build` | no | Gradle, quick build, scaffold, signing |
-| `dsh-android-forge-toolchain` | `packages/toolchain` | no | JDK/Gradle detection, download, switching |
-| `dsh-android-forge-mumu` | `packages/mumu` | no | MuMu detection, identity, start/stop/connect |
-| `dsh-android-forge-external` | `packages/external` | no | LDPlayer / BlueStacks / Nox / Genymotion / WSA detection and connect |
-| `dsh-android-forge-wsl` | `packages/wsl` | no | WSL2 detection/configuration, Linux emulator start/stop and host adb bridge. Requires a user-provided WSL2 + Linux Android SDK/emulator/AVD. |
-| `dsh-android-forge-appstudio` | `packages/appstudio` | no | project registry, candidate build/validate/promote, native debug scene checkpoint/restore, comment drafts, iteration prompts and a compact workbench page. Requires core + build for actual runs. |
+| `android-forge` | `packages/core` | yes | shared services, 17 tools, routes, left workshop, right Android tab, settings, adb/app/screen/input/logcat/files/performance/debug |
+| `android-forge-avd` | `packages/avd` | no | AVD definitions, emulator lifecycle, snapshots, hardware config |
+| `android-forge-build` | `packages/build` | no | Gradle, quick build, scaffold, signing |
+| `android-forge-toolchain` | `packages/toolchain` | no | JDK/Gradle detection, download, switching |
+| `android-forge-mumu` | `packages/mumu` | no | MuMu detection, identity, start/stop/connect |
+| `android-forge-external` | `packages/external` | no | LDPlayer / BlueStacks / Nox / Genymotion / WSA detection and connect |
+| `android-forge-wsl` | `packages/wsl` | no | WSL2 detection/configuration, Linux emulator start/stop and host adb bridge. Requires a user-provided WSL2 + Linux Android SDK/emulator/AVD. |
+| `android-forge-appstudio` | `packages/appstudio` | no | project registry, candidate build/validate/promote, native debug scene checkpoint/restore, comment drafts, iteration prompts and a compact workbench page. Requires the build row for actual runs. |
 
-## Install rules
+## Install and enable rules
 
-1. Install the package in `packages/core` as `dsh-android-forge` first.
-2. Install only the optional directories you need, each as its own local bundle in the same DSH profile.
-3. Optional packages declare `dsh-android-forge` as a **peer dependency**. They import the core's public `dsh-android-forge/extension` entry and its stable `dsh-android-forge/lib/*` helpers.
-4. Disabling an optional package removes its capability. Component-dependent tools answer with a readable "package not loaded" error; the rest of the core keeps working.
+1. Install the single bundle from the repository root / release tarball. Do not install `packages/*` as separate plugins.
+2. Open DSH Plugin Manager and enable or disable component rows. Disabling a row removes its tools/services; the bundle and other rows keep working.
+3. All rows share `packages/core/extension.js`; component source imports the core helpers relatively, so one tarball is self-contained.
+4. Component-dependent tools answer with a readable "component not loaded" error while a row is disabled.
 
-## Core without optional packages
+## Core row without other rows
 
 Still available:
 
@@ -31,23 +31,23 @@ Still available:
 - logcat, device files;
 - performance snapshot/monitor/report/compare/Perfetto/heap/method trace;
 - JDWP debugging and crash logs;
-- test `am` and report parsing (`run` needs the build package);
+- test `am` and report parsing (`run` needs the build component);
 - right-sidebar live screen and left workshop page for already-existing devices.
 
 Not available: creating/starting/stopping AVDs, snapshots, hardware config, MuMu/third-party detection, JDK/Gradle switching, Gradle/quick builds, scaffolding, signing, Gradle test runs.
 
 ## Internal boundaries
 
-- `lib/components/registry.js` — external emulator family registry. Optional emulator packages call `registerExternalComponent`; the core merges families into `EXTERNAL_FAMILIES` and invalidates detection.
-- `lib/components/runtime.js` — host services (`env/settings/tasks/logger/adb`) plus named services (`toolchain`, `avd`, `emulator`, `build`). The core keeps async proxies; packages publish services here.
-- `extension.js` — public extension entry. It re-exports the registry and runtime for official and third-party packages. `EXTENSION_API_VERSION` documents compatibility.
-- `lib/external.js` — detection/merge/connect facade; it contains no per-emulator branches.
+- `packages/core/lib/components/registry.js` — external emulator family registry. Component rows call `registerExternalComponent`; the core merges families into `EXTERNAL_FAMILIES` and invalidates detection.
+- `packages/core/lib/components/runtime.js` — host services (`env/settings/tasks/logger/adb`) plus named services (`toolchain`, `avd`, `emulator`, `build`). The core keeps async proxies; component rows publish services here.
+- `packages/core/extension.js` — public extension entry. It re-exports the registry and runtime for internal and third-party components. `EXTENSION_API_VERSION` documents compatibility.
+- `packages/core/lib/external.js` — detection/merge/connect facade; it contains no per-emulator branches.
 
 ## Versioning
 
-All official packages are versioned together (`2.4.0`). Optional packages require `dsh-android-forge@^2.4.0`; a package built against a different core major version should declare that explicitly and be tested against it.
+The bundle and internal component sources are versioned together (`2.5.0`). Component rows are mounted by the root `cordis.patch.yml`; there is no per-component install or peer dependency. A third-party extension outside this repository can still declare `dsh-android-forge@^2.5.0` and call the public extension API.
 
-See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator package example.
+See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator example.
 
 
 

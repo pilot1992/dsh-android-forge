@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.0 — 2026-12-09
+
+- Repackage the project as **one DSH plugin bundle with component rows**, not multiple separately installed plugins. The root `cordis.patch.yml` mounts core, AVD, build, toolchain, MuMu, external, WSL and App Studio rows; Plugin Manager enables/disables each row.
+- `packages/*` are now internal source boundaries; their package manifests no longer declare separate bundles. Component source imports the core helpers relatively so the single tarball is self-contained.
+- The core client now includes the compact App Studio page in the same client bundle, so one plugin install exposes the page when the App Studio row is enabled.
+- Release workflow packs only the root `dsh-android-forge` tarball.
+- README/docs installation is one `dsh plugin add` command.
+
 ## 2.4.0 — 2026-12-09
 
 - App Studio candidates are persisted with their source-tree baseline and APK.

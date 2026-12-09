@@ -2,24 +2,26 @@
 
 「安卓工坊」把 Google 的安卓开发工具链接进 DeepSeek Harness：一个会话可以自己探测环境、连接设备、装应用、点按截图、读日志，按需加上模拟器、构建、工具链和第三方模拟器支持。
 
-## 包组成
+## 组件组成
 
-核心包必须安装；其余是独立可选包，按需安装，不再全部打包在一起。
+`dsh-android-forge` 是一个 bundle + 多个组件行；核心行必需，其余可在插件管理器里启用/停用。
 
-| 包 / 目录 | 负责 | 未安装时 |
+| 组件行 | 负责 | 停用时 |
 |---|---|---|
-| `dsh-android-forge`（`packages/core`） | 共享服务、17 个工具、路由、侧边栏、右侧「安卓」页签、设置页、adb/设备/应用/画面/输入/日志/文件/性能/调试 | 整个插件不可用 |
-| `dsh-android-forge-avd`（`packages/avd`） | AVD 定义、模拟器进程、快照、硬件参数 | AVD/模拟器动作报「可选包未安装」 |
-| `dsh-android-forge-build`（`packages/build`） | Gradle / quick / scaffold / 签名 | 构建/签名报「可选包未安装」 |
-| `dsh-android-forge-toolchain`（`packages/toolchain`） | JDK / Gradle 检测、安装、切换 | 工具链工具报「可选包未安装」 |
-| `dsh-android-forge-mumu`（`packages/mumu`） | MuMu 检测、实例身份、启动/停止/连接 | MuMu 实例不出现，其他设备不受影响 |
-| `dsh-android-forge-external`（`packages/external`） | LDPlayer / BlueStacks / Nox / Genymotion / WSA 检测（只连接） | 这些模拟器不自动出现，可手动填地址 |
+| `android-forge`（`packages/core`） | 共享服务、17 个工具、路由、侧边栏、右侧「安卓」页签、设置页、adb/设备/应用/画面/输入/日志/文件/性能/调试 | 整个插件不可用 |
+| `android-forge-avd`（`packages/avd`） | AVD 定义、模拟器进程、快照、硬件参数 | AVD/模拟器动作报「组件未加载」 |
+| `android-forge-build`（`packages/build`） | Gradle / quick / scaffold / 签名 | 构建/签名报「组件未加载」 |
+| `android-forge-toolchain`（`packages/toolchain`） | JDK / Gradle 检测、安装、切换 | 工具链工具报「组件未加载」 |
+| `android-forge-mumu`（`packages/mumu`） | MuMu 检测、实例身份、启动/停止/连接 | MuMu 实例不出现，其他设备不受影响 |
+| `android-forge-external`（`packages/external`） | LDPlayer / BlueStacks / Nox / Genymotion / WSA 检测（只连接） | 这些模拟器不自动出现，可手动填地址 |
+| `android-forge-wsl`（`packages/wsl`） | WSL2 运行时检测/配置、Linux 模拟器启动/停止和主机 adb 桥接 | WSL 工具报「组件未加载」 |
+| `android-forge-appstudio`（`packages/appstudio`） | 项目登记、candidate 构建/验证/应用、native scene 读写、评论和迭代提示 | App Studio 工具报「组件未加载」 |
 
-只装核心时，仍可用 adb、装应用、实时画面/触控、截图/UI、日志、文件、性能、调试；不能建/启动 AVD、构建/签名、切换 JDK/Gradle 或自动发现 MuMu/第三方模拟器。完整说明见 `docs/COMPONENTS.md`，第三方扩展见 `docs/EXTENDING.md`。
+只启用核心行时，仍可用 adb、装应用、实时画面/触控、截图/UI、日志、文件、性能、调试；不能建/启动 AVD、构建/签名、切换 JDK/Gradle、自动发现 MuMu/第三方模拟器，也没有 WSL/App Studio。完整说明见 `docs/COMPONENTS.md`。
 
 ## 能做什么
 
-以下能力由核心和可选包共同组成。
+以下能力由核心行和已启用的组件行共同组成。
 
 - **环境探测与工具链**：找到 SDK（`ANDROID_HOME`、注册表、常见目录）、platform-tools、build-tools、平台、系统镜像、cmdline-tools、`android` CLI、JDK、Gradle，给出缺什么、怎么补；列出本机所有 JDK/Gradle（版本、厂商、是否适配当前 Gradle），一键切换，或从 Adoptium / Microsoft 镜像下载安装 JDK 17/21、从 services.gradle.org 安装指定 Gradle（支持断点续传）。
 - **模拟器**：从系统镜像创建 AVD、启动（headless / 冷启动 / 清数据 / **从快照启动**）、等待就绪、停止、删除、清数据；查看和修改 AVD 硬件参数（内存、Java 堆、摄像头、GPS、键盘、麦克风、传感器、data 分区、设备外框、GPU），改完提示重启；快照可保存/加载/删除（保存约 3.5 秒，从快照启动约 8 秒，冷启动约 60 秒）。
@@ -51,4 +53,5 @@
 - Gradle 构建需要 Gradle 支持的 JDK（8.x/9.x 一般 17–23）；JDK 太新会报 `Unsupported class file major version`，用工具链页切换或安装一个合适的即可。
 - 签名密码存在设置文件里是明文，建议用「环境变量名」字段。
 - 平台目前是 Windows。
+
 

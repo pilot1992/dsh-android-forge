@@ -37,8 +37,8 @@ import { get as httpsGet } from 'node:https'
 import { homedir } from 'node:os'
 import path from 'node:path'
 
-import { JAVA_ENV, resolveExecutable, runProcess } from 'dsh-android-forge/lib/process.js'
-import { cleanJson, compareVersionsDesc, formatBytes, oneLine, shortId, sleep } from 'dsh-android-forge/lib/util.js'
+import { JAVA_ENV, resolveExecutable, runProcess } from '../core/lib/process.js'
+import { cleanJson, compareVersionsDesc, formatBytes, oneLine, shortId, sleep } from '../core/lib/util.js'
 
 // ---------------------------------------------------------------------------
 // Fixed catalog: the only things this module ever downloads
@@ -2072,5 +2072,6 @@ export function createToolchain(options = {}) {
 
   return { state, versions, install, remove, use, cancel, dirs }
 }
+
 
 

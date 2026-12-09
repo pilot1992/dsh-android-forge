@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-wsl",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "WSL2 Android runtime for dsh-android-forge: inspect WSL/KVM/SDK, configure a distribution, start an emulator and connect host adb.",
   "type": "module",
   "main": "./index.js",
@@ -23,31 +23,17 @@
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.4.0"
+    "dsh-android-forge": "^2.5.0"
   },
   "peerDependenciesMeta": {
     "dsh-android-forge": {
       "optional": true
     }
   },
-  "devDependencies": {
-    "dsh-android-forge": "file:../core"
-  },
-  "dsh": {
-    "manifestVersion": 1,
-    "name": "android-forge-wsl",
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "compatibility": {
-      "dsh": ">=0.2.0-rc.2"
-    }
-  },
   "files": [
     "index.js",
     "wsl.js",
     "tools.js",
-    "cordis.patch.yml",
     "locale",
     "icon.svg",
     "README.md",

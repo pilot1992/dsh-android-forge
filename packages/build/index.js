@@ -9,7 +9,7 @@
  * @module dsh-android-forge-build
  */
 
-import { clearComponentService, onHostReady, setComponentService } from 'dsh-android-forge/extension'
+import { clearComponentService, onHostReady, setComponentService } from '../core/extension.js'
 import { createGradleBuilder } from './gradle.js'
 import { createQuickBuilder } from './quick.js'
 import { createScaffold } from './scaffold.js'
@@ -38,3 +38,4 @@ export function apply(ctx) {
     }
   }, 'android-forge-build: service registration')
 }
+

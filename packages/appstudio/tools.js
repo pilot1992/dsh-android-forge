@@ -5,7 +5,7 @@
  * @module dsh-android-forge-appstudio/tools
  */
 
-import { oneLine } from 'dsh-android-forge/lib/util.js'
+import { oneLine } from '../core/lib/util.js'
 
 function text(value) {
   return [{ type: 'text', text: String(value ?? '') }]
@@ -262,3 +262,4 @@ function pathResolve(base, value) {
   }
   return result.join('/')
 }
+

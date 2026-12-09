@@ -26,7 +26,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { oneLine, sleep } from 'dsh-android-forge/lib/util.js'
+import { oneLine, sleep } from '../core/lib/util.js'
 
 /** How long the manager may take to answer `info`. */
 const MANAGER_TIMEOUT_MS = 30_000
@@ -327,4 +327,5 @@ export function createMuMuComponent(deps) {
     stop,
   }
 }
+
 

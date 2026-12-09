@@ -28,8 +28,8 @@ import { mkdir, open, readFile, readdir, rename, rm, stat, unlink, writeFile } f
 import { homedir } from 'node:os'
 import net from 'node:net'
 import path from 'node:path'
-import { isProcessAlive, killTree, startDetached } from 'dsh-android-forge/lib/process.js'
-import { clampInt, formatBytes, formatDuration, oneLine, sleep, stripAnsi } from 'dsh-android-forge/lib/util.js'
+import { isProcessAlive, killTree, startDetached } from '../core/lib/process.js'
+import { clampInt, formatBytes, formatDuration, oneLine, sleep, stripAnsi } from '../core/lib/util.js'
 
 /** First console port the emulator uses on a standard install. */
 export const MIN_CONSOLE_PORT = 5554
@@ -1683,5 +1683,6 @@ export function createEmulator(options) {
     },
   }
 }
+
 
 

@@ -59,9 +59,9 @@
 import { deflateRawSync } from 'node:zlib'
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { JAVA_ENV, runProcess } from 'dsh-android-forge/lib/process.js'
-import { defaultSettingsPath } from 'dsh-android-forge/lib/settings.js'
-import { clampInt, clip, formatBytes, oneLine } from 'dsh-android-forge/lib/util.js'
+import { JAVA_ENV, runProcess } from '../core/lib/process.js'
+import { defaultSettingsPath } from '../core/lib/settings.js'
+import { clampInt, clip, formatBytes, oneLine } from '../core/lib/util.js'
 import { DEFAULT_KOTLIN_VERSION, createKotlinToolchain } from './kotlin.js'
 import { QUICK_SOURCE_DIRS } from './scaffold.js'
 
@@ -1592,6 +1592,7 @@ export function createQuickBuilder(options) {
 
 /** Re-exported so `gradle.js` reuses the same bounded walker and stat helpers. */
 export { isDirectory, isFile }
+
 
 
 

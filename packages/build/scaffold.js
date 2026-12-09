@@ -28,7 +28,7 @@
 
 import { mkdir, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { clampInt } from 'dsh-android-forge/lib/util.js'
+import { clampInt } from '../core/lib/util.js'
 
 /** Where the quick pipeline looks for sources, relative to the project root. */
 export const QUICK_SOURCE_DIRS = ['src', 'java']
@@ -743,5 +743,6 @@ export function createScaffold(options = {}) {
     gradleProjectFiles,
   }
 }
+
 
 

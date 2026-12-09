@@ -8,7 +8,7 @@
  * @module dsh-android-forge-toolchain
  */
 
-import { clearToolchainService, onHostReady, setToolchainService } from 'dsh-android-forge/extension'
+import { clearToolchainService, onHostReady, setToolchainService } from '../core/extension.js'
 import { createToolchain } from './toolchain.js'
 
 /** Stable Cordis plugin name. */
@@ -31,3 +31,4 @@ export function apply(ctx) {
     }
   }, 'android-forge-toolchain: service registration')
 }
+

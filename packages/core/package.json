@@ -1,6 +1,6 @@
 {
-  "name": "dsh-android-forge",
-  "version": "2.4.0",
+  "name": "dsh-android-forge-core",
+  "version": "2.5.0",
   "description": "Core Android workshop for DeepSeek Harness: environment/SDK/adb, device control, live screen, app management, files, performance and debugging.",
   "type": "module",
   "main": "./index.js",
@@ -34,7 +34,6 @@
     "locale",
     "docs",
     "icon.svg",
-    "cordis.patch.yml",
     "README.md",
     "LICENSE"
   ],
@@ -48,18 +47,5 @@
     "apk",
     "gradle"
   ],
-  "dsh": {
-    "manifestVersion": 1,
-    "name": "android-forge",
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true
-    },
-    "compatibility": {
-      "dsh": ">=0.2.0-rc.2"
-    }
-  }
+  "private": true
 }

@@ -85,20 +85,23 @@ function makeComponent(manager, overrides = {}) {
   })
 }
 
-await check('the core package exposes an extension API and only the core row', () => {
-  const manifest = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
-  assert.equal(manifest.version, '2.4.0')
-  assert.equal(manifest.exports['./extension'], './extension.js')
+await check('the root suite is one plugin with one row per component', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.name, 'dsh-android-forge')
+  assert.equal(manifest.version, '2.5.0')
+  assert.equal(manifest.exports['./components/*'], './components/*.js')
+  assert.equal(manifest.exports['./extension'], './packages/core/extension.js')
   assert.equal(manifest.dsh.manifestVersion, 1)
-  assert.match(manifest.dsh.compatibility.dsh, />=0\.2\.0/)
-  assert.equal(manifest.exports['./lib/*'], './lib/*')
-  assert.equal(manifest.exports['./mumu'], undefined)
-  const patch = readFileSync(new URL('../packages/core/cordis.patch.yml', import.meta.url), 'utf8')
+  assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
+  const patch = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
+  for (const component of ['avd', 'build', 'toolchain', 'mumu', 'external', 'wsl', 'appstudio']) {
+    assert.match(patch, new RegExp(`id:\\s*android-forge-${component}`))
+    assert.match(patch, new RegExp(`name:\\s*dsh-android-forge/components/${component}`))
+  }
   assert.match(patch, /id:\s*android-forge\n/)
-  assert.doesNotMatch(patch, /android-forge-mumu|android-forge-build/)
 })
 
-await check('each optional component is its own bundle package', () => {
+await check('internal component packages are source, not separate bundles', async () => {
   const components = {
     mumu: 'dsh-android-forge-mumu',
     external: 'dsh-android-forge-external',
@@ -111,20 +114,19 @@ await check('each optional component is its own bundle package', () => {
   for (const [dir, name] of Object.entries(components)) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${dir}/package.json`, import.meta.url), 'utf8'))
     assert.equal(manifest.name, name)
-    assert.equal(manifest.version, '2.4.0')
+    assert.equal(manifest.version, '2.5.0')
     assert.equal(manifest.exports['.'], './index.js')
-    assert.equal(manifest.dsh.manifestVersion, 1)
-    assert.match(manifest.dsh.compatibility.dsh, />=0\.2\.0/)
-    assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
-    if (dir === 'appstudio') {
-      assert.equal(manifest.exports['./client'], './client.js')
-      assert.equal(manifest.dsh.client.platform, 'web')
-    }
-    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.4.0')
-    const patch = readFileSync(new URL(`../packages/${dir}/cordis.patch.yml`, import.meta.url), 'utf8')
-    assert.match(patch, new RegExp(`id:\\s*android-forge-${dir}`))
-    assert.match(patch, new RegExp(`name:\\s*${name}`))
+    assert.equal(manifest.dsh, undefined)
+    assert.equal(manifest.peerDependencies['dsh-android-forge'], '^2.5.0')
+    if (dir === 'appstudio') assert.equal(manifest.exports['./client'], './client.js')
+    const wrapper = await import(`../components/${dir}.js`)
+    assert.equal(typeof wrapper.apply, 'function')
+    assert.equal(wrapper.name, name)
   }
+  const core = JSON.parse(readFileSync(new URL('../packages/core/package.json', import.meta.url), 'utf8'))
+  assert.equal(core.version, '2.5.0')
+  assert.equal(core.exports['./extension'], './extension.js')
+  assert.equal(core.dsh, undefined)
 })
 
 await check('an optional package registers through the public extension API', async () => {

@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-build",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Gradle, quick build, scaffolding and signing for dsh-android-forge.",
   "type": "module",
   "main": "./index.js",
@@ -20,24 +20,10 @@
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.4.0"
-  },
-  "devDependencies": {
-    "dsh-android-forge": "file:../core"
-  },
-  "dsh": {
-    "manifestVersion": 1,
-    "name": "android-forge-build",
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "compatibility": {
-      "dsh": ">=0.2.0-rc.2"
-    }
+    "dsh-android-forge": "^2.5.0"
   },
   "files": [
     "index.js",
-    "cordis.patch.yml",
     "locale",
     "icon.svg",
     "README.md",

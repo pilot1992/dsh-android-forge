@@ -4,7 +4,7 @@
  * @module dsh-android-forge-wsl/tools
  */
 
-import { oneLine } from 'dsh-android-forge/lib/util.js'
+import { oneLine } from '../core/lib/util.js'
 
 function text(value) {
   return [{ type: 'text', text: String(value ?? '') }]
@@ -119,3 +119,4 @@ export function createWslTools({ getRuntime }) {
     },
   }]
 }
+

@@ -25,11 +25,10 @@ The component does **not** install WSL2, an Android SDK, an emulator or an AVD f
 
 ## Install
 
-Install the core first:
+Install the single plugin bundle, then enable the **WSL2 Android runtime** component row in DSH Plugin Manager:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-wsl-2.4.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.0/dsh-android-forge-2.5.0.tgz --ignore-scripts
 ```
 
 Then:

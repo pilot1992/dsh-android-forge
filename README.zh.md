@@ -11,30 +11,30 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ## 包组成
 
-这是一个 monorepo。**核心包必须安装，其余都是独立可选包，按需安装，不再一次打包全部。**
+这是一个**插件 bundle + 多个组件行**，不是多个独立插件。只安装一次，然后在 DSH 插件管理器里按需启用/停用组件行。
 
-| 包 | 目录 | 安装形态 | 提供 |
-|---|---|---|---|
-| `dsh-android-forge` | `packages/core` | 必需核心 bundle | 17 个工具、左侧工坊、右侧「安卓」页签、设置、adb/设备/应用/画面/输入/日志/文件/性能/调试 |
-| `dsh-android-forge-avd` | `packages/avd` | 可选 bundle | AVD 创建/启动/停止、快照、硬件参数、模拟器生命周期 |
-| `dsh-android-forge-build` | `packages/build` | 可选 bundle | Gradle、免 Gradle 的 quick 构建、脚手架、release 签名 |
-| `dsh-android-forge-toolchain` | `packages/toolchain` | 可选 bundle | JDK/Gradle 检测、下载、切换 |
-| `dsh-android-forge-mumu` | `packages/mumu` | 可选 bundle | MuMu 实例检测、UUID/端口身份、启动/停止/连接 |
-| `dsh-android-forge-external` | `packages/external` | 可选 bundle | LDPlayer/BlueStacks/Nox/Genymotion/WSA 检测与连接 |
-| `dsh-android-forge-wsl` | `packages/wsl` | 可选 bundle | WSL2 运行时检测/配置、Linux 模拟器启动/停止、主机 adb 桥接 |
-| `dsh-android-forge-appstudio` | `packages/appstudio` | 可选 bundle | 项目登记、candidate 构建/验证/应用、native debug scene 读写、点击评论、迭代提示和紧凑工作台页面 |
+| 组件行 | 源码 | 提供 |
+|---|---|---|
+| `android-forge` | `packages/core` | 必需核心：17 个工具、左侧工坊、右侧「安卓」页签、设置、adb/设备/应用/画面/输入/日志/文件/性能/调试 |
+| `android-forge-avd` | `packages/avd` | AVD 创建/启动/停止、快照、硬件参数、模拟器生命周期 |
+| `android-forge-build` | `packages/build` | Gradle、免 Gradle 的 quick 构建、脚手架、release 签名 |
+| `android-forge-toolchain` | `packages/toolchain` | JDK/Gradle 检测、下载、切换 |
+| `android-forge-mumu` | `packages/mumu` | MuMu 实例检测、UUID/端口身份、启动/停止/连接 |
+| `android-forge-external` | `packages/external` | LDPlayer/BlueStacks/Nox/Genymotion/WSA 检测与连接 |
+| `android-forge-wsl` | `packages/wsl` | WSL2 运行时检测/配置、Linux 模拟器启动/停止、主机 adb 桥接 |
+| `android-forge-appstudio` | `packages/appstudio` | 项目登记、candidate 构建/验证/应用、native debug scene 读写、点击评论、迭代提示和紧凑工作台页面 |
 
-可选包通过 peer dependency 依赖核心：**先装核心，再装可选包**。它们通过公开的 [`extension.js`](packages/core/extension.js) 注册到核心；停用某个可选包只会移除对应能力，不会带崩核心。
+这些行共享同一个 [`extension.js`](packages/core/extension.js) 契约。停用某个组件行只会移除对应工具/服务，不会卸载整个插件，也不影响其他行。`packages/*` 是内部源码边界，不是可独立安装的插件。
 
-### 只装核心时
+### 只启用核心行时
 
-核心仍然是一个可用的 **adb + 实时操控 + 巡检 + 性能** 插件：环境/SDK/adb/设备列表、装应用、截图/UI/录屏、触控/捏合、logcat、设备文件、性能快照/trace、JDWP 调试、现成测试 APK；已存在的设备仍可在右侧画面和左侧工坊里操作。
+核心仍然是一个可用的 **adb + 实时操控 + 巡检 + 性能** 组件：环境/SDK/adb/设备列表、装应用、截图/UI/录屏、触控/捏合、logcat、设备文件、性能快照/trace、JDWP 调试、现成测试 APK；已存在的设备仍可在右侧画面和左侧工坊里操作。
 
-但核心不能创建/启动 AVD、不能构建/签名 APK、不能切换 JDK/Gradle、不会自动发现 MuMu/第三方模拟器。依赖这些能力的工具会返回“可选包未安装”的可读错误，而不是崩溃。
+但核心不能创建/启动 AVD、不能构建/签名 APK、不能切换 JDK/Gradle、不会自动发现 MuMu/第三方模拟器。依赖这些能力的工具会返回“组件未加载”的可读错误，而不是崩溃。
 
 ## 状态
 
-- 版本 2.4.0，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
+- 版本 2.5.0，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
 - 核心没有运行时 npm 依赖；scrcpy server 作为 Apache-2.0 二进制随核心分发。
 - 这是本地开发工具：它会通过 adb 执行命令、注入触控、读写设备文件；请只对你信任的设备和项目启用。
 
@@ -73,23 +73,13 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ### 从 GitHub Release 一键安装
 
-`dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并自动加入 `dsh.profile.bundles`。先装核心：
+`dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并把插件 bundle 加入 `dsh.profile.bundles`。只有一个安装命令：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-2.4.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.5.0/dsh-android-forge-2.5.0.tgz --ignore-scripts
 ```
 
-可选组件是独立的 tarball：
-
-```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-avd-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-build-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-toolchain-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-mumu-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-external-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-wsl-2.4.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-appstudio-2.4.0.tgz --ignore-scripts
-```
+然后打开「设置 → 插件」，按需启用/停用组件行。所有组件都在同一个 tarball 里，不需要分别下载或安装。
 
 DSH Desktop 的 CLI 在 `resources/runtime/cli/bin/dsh.cmd`；把 `desktop` 换成实际 profile。tarball 里没有安装脚本，所以 `--ignore-scripts` 是安全的。Release 资产由 `release` workflow 在每个 `v*` tag 自动生成。
 
@@ -99,20 +89,20 @@ DSH Desktop 的 CLI 在 `resources/runtime/cli/bin/dsh.cmd`；把 `desktop` 换�
 git clone https://github.com/pilot1992/dsh-android-forge.git
 ```
 
-1. 打开 DSH 的「设置 → 插件」，选择「安装本地插件」，指向 **`packages/core`**，启用 **安卓工坊**（核心）。
-2. 需要模拟器/构建/工具链时，再按需安装 `packages/avd`、`packages/build`、`packages/toolchain`、`packages/mumu`、`packages/external` 中对应的目录。先装核心。
-3. 装好后打开右侧边栏的「安卓」页签，或左侧「安卓工坊」页。
+1. 打开 DSH 的「设置 → 插件」，选择「安装本地插件」，指向**仓库根目录**，安装单个 `dsh-android-forge` bundle。
+2. 在插件管理器里启用/停用组件行。
+3. 改过 Host 代码后重新加载插件。
 
-这些包没有发布到 npm；Release tarball 或从 clone 目录安装都可以。升级时 `git pull` 后重新加载插件。
+这个 bundle 没有发布到 npm；Release tarball 或从 clone 目录安装都可以。升级时 `git pull` 后重新加载插件。
 
 ## 快速开始
 
 1. `android_env`：确认 SDK、adb、模拟器、build-tools 是否齐全。
 2. 没有系统镜像：`android_sdk action=install packages=["system-images;android-35;google_apis;x86_64"]`（后台任务，用 `android_task` 等）。
-3. 安装 `packages/avd` 后：`android_avd action=create name=demo image=android-35` 建一个 AVD。
+3. 启用 **AVD** 组件后：`android_avd action=create name=demo image=android-35` 建一个 AVD。
 4. `android_emulator action=start avd=demo` 启动并等待开机。
 5. 右侧「安卓」页签里直接点按/拖动；或者 `android_app action=install` → `android_app action=launch`。
-6. 安装 `packages/build` 后：`android_build action=scaffold template=quick projectDir=...` → `android_build action=quick install=true launch=true projectDir=...`。
+6. 启用 **Build** 组件后：`android_build action=scaffold template=quick projectDir=...` → `android_build action=quick install=true launch=true projectDir=...`。
 
 ## 页面
 
@@ -154,7 +144,7 @@ git clone https://github.com/pilot1992/dsh-android-forge.git
 - 界面结构来自 Android CLI 的 layout 或 `uiautomator`；Compose/自绘控件可能拿不到文字。部分模拟器镜像上 `uiautomator dump` 会被系统杀掉（exit 137），此时优先用 Android CLI（工具链保持 `auto` 即可，classic 模式失败时会自动改用 CLI）。
 - 截图上的 `#N` 编号是图像识别出来的：可能把一个控件拆成几块、编号也不是阅读顺序，精确点按优先用 `tap_element` 或坐标。
 - 第三方模拟器：MuMu 可以启动/停止/连接；其他家族只做检测和连接（不猜它们的启动命令）。在设置里「停用」后，页面仍会显示正在运行的实例，但工具与页面都不会对它执行操作。
-- **组件化**：核心包只保留主组件和扩展 API；AVD、构建、工具链、MuMu、第三方模拟器分别位于 `packages/avd`、`packages/build`、`packages/toolchain`、`packages/mumu`、`packages/external`，各自是独立的 DSH bundle，按需安装。每个包的职责、依赖、缺失时的表现见 [`docs/COMPONENTS.md`](docs/COMPONENTS.md)。可选包通过 `dsh-android-forge/extension` 的 `registerExternalComponent` / `onHostReady` 注册；核心用异步代理调用可选服务，包缺失时返回“可选包未安装”错误，不会带崩其他功能。第三方要加一个模拟器家族：新建自己的 bundle，调用 `registerExternalComponent`，不需要改核心；接口和示例见 [`docs/EXTENDING.md`](docs/EXTENDING.md)。
+- **组件化**：只安装一个 `dsh-android-forge` bundle；核心、AVD、构建、工具链、MuMu、第三方模拟器、WSL、App Studio 都是同一 bundle 里的组件行，在插件管理器里按需启用/停用。源码分别在 `packages/*`，它们是内部边界，不是独立安装的插件。组件通过 `dsh-android-forge/extension` 的 `registerExternalComponent` / `onHostReady` 注册；停用某行只会返回“组件未加载”，不会带崩其他功能。第三方要加一个模拟器家族，仍可新建自己的 DSH bundle 并调用 `registerExternalComponent`；接口和示例见 [`docs/EXTENDING.md`](docs/EXTENDING.md)。
 - 删除 AVD、清用户数据不可逆：页面上的这两个按钮有二次确认；agent 调用工具时没有确认对话框，应当先跟用户确认再执行。
 - Gradle 构建需要 Gradle 支持的 JDK（Gradle 8.x 一般 17/21）；本机若 JDK 太新会报 `Unsupported class file major version`，在设置里指定 Java Home 即可，快速构建不受影响。同一时间只能有一个 Gradle 构建使用默认 `GRADLE_USER_HOME`。
 
@@ -193,6 +183,8 @@ CI 在 Windows 上跑单元测试子集和全部 JS 语法检查；真实设备/
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+
 
 
 

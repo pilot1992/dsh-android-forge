@@ -863,14 +863,14 @@ function mount(seed) {
     tabTypes,
     openedTabs,
     sectionIcon: id => iconWith(id)?.component,
-    page: of('main')[0]?.component,
+    page: of('main').find(entry => entry.registration.key === 'android-forge')?.component,
     console: of('main').find(entry => entry.registration.key === 'android-forge-console')?.component,
     rightPanel: of('sidebar.right.pane.tab')[0]?.component,
     headerAction: of('conversation.session.header.actions')[0]?.component,
     settings: sectionWith('android-forge')?.component,
     toolchain: sectionWith('android-forge-toolchain')?.component,
     controlSettings: sectionWith('android-forge-control')?.component,
-    sidebar: of('sidebar.panellist')[0],
+    sidebar: of('sidebar.panellist').find(entry => entry.registration.id === 'android-forge'),
     consoleSidebar: of('sidebar.panellist').find(entry => entry.registration.id === 'android-forge-console'),
     settingsIcon: iconWith('android-forge')?.component,
   }
@@ -982,9 +982,9 @@ function openViewer(view) {
 
 await test('the module registers both pages, both sidebar entries, three settings sections and their icons', async () => {
   const view = mount()
-  assert.equal(view.registrations.length, 12)
-  assert.equal(view.mains.length, 2, 'workshop page + console page')
-  assert.equal(view.sidebars.length, 2, 'workshop entry + console entry')
+  assert.equal(view.registrations.length, 14)
+  assert.equal(view.mains.length, 3, 'workshop page + console page + App Studio')
+  assert.equal(view.sidebars.length, 3, 'workshop entry + console entry + App Studio')
   assert.equal(view.sections.length, 3, 'device page + toolchain page + control page')
   assert.equal(view.icons.length, 3)
   assert.equal(view.rightPanels.length, 1, 'right-sidebar tab body')
@@ -3236,6 +3236,8 @@ if (failures.length > 0) {
   // explicitly instead of waiting for the event loop to drain.
   process.exit(0)
 }
+
+
 
 
 

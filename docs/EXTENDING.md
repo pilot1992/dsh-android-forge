@@ -141,7 +141,7 @@ my-emulator/
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.4.0"
+    "dsh-android-forge": "^2.5.0"
   },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" }
@@ -180,6 +180,7 @@ my-emulator/
 - `EXTENSION_API_VERSION` is exported from `dsh-android-forge/extension`; check it if your package depends on a specific contract.
 - `dsh-android-forge/lib/*` is exported for official packages and advanced extensions. Prefer the extension API for emulators; internal modules can change between minor releases.
 - The registry is a module-level singleton. The extension package and the core must resolve the **same installed core instance** in the DSH profile; don't bundle a second copy of `dsh-android-forge` inside your extension.
+
 
 
 
