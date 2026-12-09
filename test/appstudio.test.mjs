@@ -176,6 +176,7 @@ await check('state route serializes projects and comments', async () => {
   const service = {
     listProjects: async () => [{ id: 'p1', name: 'Demo', dir: 'C:/demo' }],
     listComments: async () => ({ ok: true, comments: [{ id: 'c1', text: 'hi' }] }),
+    listCandidates: async () => ({ ok: true, candidates: [] }),
   }
   const route = createAppStudioRoutes({ getService: () => service }).find(item => item.path.endsWith('/state'))
   let body = ''
@@ -192,10 +193,68 @@ await check('state route serializes projects and comments', async () => {
   assert.equal(parsed.comments.p1[0].text, 'hi')
 })
 
+await check('candidate can be listed, confirmed-promoted and discarded', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'appstudio-candidate-'))
+  const projectDir = await makeProject()
+  try {
+    const service = createAppStudio({
+      configPath: path.join(directory, 'state.json'),
+      host: {
+        adb: {
+          installApk: async () => ({ ok: true, message: 'Success' }),
+          startApp: async () => ({ ok: true, component: 'com.example.demo/.MainActivity' }),
+        },
+      },
+      getBuildService: () => ({
+        gradle: { build: async input => ({ ok: true, apkPaths: [path.join(input.projectDir, 'app/build/outputs/apk/debug/app-debug.apk')] }) },
+      }),
+    })
+    const added = await service.addProject(projectDir, 'Candidate')
+    const built = await service.buildProject(added.project.id, { serial: 'emulator-5554', candidate: true })
+    assert.equal(built.ok, true)
+    const listed = await service.listCandidates(added.project.id)
+    assert.equal(listed.candidates.length, 1)
+    const blocked = await service.promoteCandidate(listed.candidates[0].id, {})
+    assert.equal(blocked.ok, false)
+    const promoted = await service.promoteCandidate(listed.candidates[0].id, { confirm: true })
+    assert.equal(promoted.ok, true)
+    assert.equal(promoted.candidate.status, 'promoted')
+    const discarded = await service.discardCandidate(listed.candidates[0].id)
+    assert.equal(discarded.ok, true)
+    assert.equal((await service.listCandidates(added.project.id)).candidates.length, 0)
+  } finally {
+    await rm(projectDir, { recursive: true, force: true })
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
+await check('iteration prompt includes comments and latest candidate', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'appstudio-iteration-'))
+  const projectDir = await makeProject()
+  try {
+    const service = createAppStudio({
+      configPath: path.join(directory, 'state.json'),
+      host: { adb: { shell: async () => ({ ok: true, stdout: '{}' }), startApp: async () => ({ ok: true }) } },
+      getBuildService: () => ({ gradle: { build: async input => ({ ok: true, apkPaths: [path.join(input.projectDir, 'app-debug.apk')] }) } }),
+    })
+    const added = await service.addProject(projectDir, 'Iterate')
+    await service.addComment(added.project.id, { text: '改一下标题', x: 0.2, y: 0.3 })
+    const prompt = await service.iterationPrompt(added.project.id)
+    assert.equal(prompt.ok, true)
+    assert.match(prompt.prompt, /改一下标题/)
+    assert.match(prompt.prompt, /appstudio_run\(candidate=true\)/)
+    assert.ok(prompt.path.endsWith('.md'))
+  } finally {
+    await rm(projectDir, { recursive: true, force: true })
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
 console.log('')
 if (failed > 0) {
   console.log(`FAILED ${failed} / ${passed + failed}: ${failures.map(entry => entry.name).join(', ')}`)
   process.exit(1)
 }
 console.log(`ALL PASS — ${passed} cases`)
+
 

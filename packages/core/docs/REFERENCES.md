@@ -16,7 +16,7 @@
 | Tap an element and verify the expected text appeared or disappeared | ZSeven `android_tap_element` | `android_input action=tap_element` accepts `selector.expectText` / `selector.expectGone`, re-reads the hierarchy once and reports the check |
 | Per-component installability | appstudio, helper | six packages in one monorepo; core required, optional packages separate |
 | WSL2 runtime boundary | App Studio architecture | optional `packages/wsl` owns WSL detection/config/start/stop/adb bridge; the core and the future workbench stay separate |
-| Project/candidate/scene/comment split | App Studio architecture | optional `packages/appstudio` owns project registry, candidate copy/build, debug scene and comments; a compact client page is included, but agent iteration/scene semantics per framework remain future work |
+| Project/candidate/scene/comment split | App Studio architecture | optional `packages/appstudio` owns project registry, candidate copy/build, debug scene and comments; candidates now carry a source-baseline hash and require explicit confirm to promote; a compact client page is included, but agent iteration/scene semantics per framework remain future work |
 
 ## What we deliberately did not copy
 

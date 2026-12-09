@@ -8,6 +8,8 @@ Optional App Studio backend component.
 - `appstudio_run` — build/install/launch a project; `candidate=true` copies the source to `~/.dsh/android-forge/appstudio/candidates/` first.
 - `appstudio_scene` — read `files/appstudio-scene.json` through `adb run-as`; `restore` writes `files/appstudio-resume.json`, restarts the app and reads the new checkpoint back.
 - `appstudio_comment` — local comment drafts with normalized 0..1 coordinates.
+- `appstudio_candidate` — list/validate/promote/discard candidates. Promotion requires `confirm=true` and refuses when the source tree changed since the candidate copy was made.
+- `appstudio_iteration` — write a markdown iteration prompt (project + comments + latest candidate) for an agent; it does not create a session or edit source.
 
 State is stored in `~/.dsh/android-forge/appstudio.json` (override with `DSH_ANDROID_FORGE_APPSTUDIO_CONFIG`).
 

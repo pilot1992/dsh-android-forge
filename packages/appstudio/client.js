@@ -61,6 +61,7 @@ window.__ModuleLoader__.load({
     function AppStudioPage() {
       const [projects, setProjects] = React.useState([])
       const [comments, setComments] = React.useState({})
+      const [candidates, setCandidates] = React.useState({})
       const [devices, setDevices] = React.useState([])
       const [selected, setSelected] = React.useState('')
       const [serial, setSerial] = React.useState('')
@@ -77,6 +78,7 @@ window.__ModuleLoader__.load({
           ])
           setProjects(app.projects ?? [])
           setComments(app.comments ?? {})
+          setCandidates(app.candidates ?? {})
           const running = (core.devices ?? []).filter(device => device.serial)
           setDevices(running)
           setSelected(current => current || running[0]?.id || '')
@@ -95,6 +97,8 @@ window.__ModuleLoader__.load({
       const project = projects.find(item => item.id === selected) ?? projects[0]
       const device = devices.find(item => item.serial === serial) ?? devices[0]
       const stream = device ? streamUrl(device.id) : ''
+      const projectCandidates = project ? (candidates[project.id] ?? []) : []
+      const latestCandidate = projectCandidates[projectCandidates.length - 1]
 
       async function act(label, body) {
         setBusy(true)
@@ -154,7 +158,18 @@ window.__ModuleLoader__.load({
           (comments[project.id] ?? []).length > 0 ? h('div', { style: { marginTop: 8 } },
             h('div', { style: { fontWeight: 600 } }, '评论草稿'),
             (comments[project.id] ?? []).map(item => h('div', { key: item.id, style: { fontSize: 13, padding: '3px 0' } }, `(${item.x.toFixed(2)}, ${item.y.toFixed(2)}) ${item.text}`)),
-            h('button', { style: button, disabled: busy, onClick: () => act('清空评论', () => postJson('comment', { action: 'clear', project: project.id })) }, '清空评论')) : null) : null)
+            h('button', { style: button, disabled: busy, onClick: () => act('清空评论', () => postJson('comment', { action: 'clear', project: project.id })) }, '清空评论')) : null,
+          latestCandidate ? h('div', { style: { marginTop: 8 } },
+            h('div', { style: { fontWeight: 600 } }, `Candidate ${latestCandidate.status}`),
+            h('div', { style: { fontSize: 13, color: 'var(--dsh-muted, #64748b)' } }, `${latestCandidate.id} · ${latestCandidate.apk || '无 APK'}`),
+            h('div', { style: { marginTop: 6 } },
+              h('button', { style: button, disabled: busy || !latestCandidate.apk || serial === '', onClick: () => act('验证 candidate', () => postJson('candidate', { action: 'validate', candidate: latestCandidate.id, serial })) }, '验证'),
+              h('button', { style: button, disabled: busy, onClick: () => act('应用 candidate', () => {
+                if (!window.confirm('应用 candidate 会覆盖源目录，确定？')) return Promise.resolve({ ok: false, message: '已取消。' })
+                return postJson('candidate', { action: 'promote', candidate: latestCandidate.id, confirm: true })
+              }) }, '应用'),
+              h('button', { style: button, disabled: busy, onClick: () => act('丢弃 candidate', () => postJson('candidate', { action: 'discard', candidate: latestCandidate.id })) }, '丢弃'),
+              h('button', { style: button, disabled: busy, onClick: () => act('生成迭代提示', () => postJson('iteration', { project: project.id })) }, '迭代提示'))) : null) : null)
     }
 
     function apply(ctx) {

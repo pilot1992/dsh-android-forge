@@ -11,7 +11,7 @@
 | `dsh-android-forge-mumu` | `packages/mumu` | no | MuMu detection, identity, start/stop/connect |
 | `dsh-android-forge-external` | `packages/external` | no | LDPlayer / BlueStacks / Nox / Genymotion / WSA detection and connect |
 | `dsh-android-forge-wsl` | `packages/wsl` | no | WSL2 detection/configuration, Linux emulator start/stop and host adb bridge. Requires a user-provided WSL2 + Linux Android SDK/emulator/AVD. |
-| `dsh-android-forge-appstudio` | `packages/appstudio` | no | project registry, candidate Gradle run, native debug scene checkpoint/restore, comment drafts and a compact workbench page. Requires core + build for actual runs. |
+| `dsh-android-forge-appstudio` | `packages/appstudio` | no | project registry, candidate build/validate/promote, native debug scene checkpoint/restore, comment drafts, iteration prompts and a compact workbench page. Requires core + build for actual runs. |
 
 ## Install rules
 
@@ -45,9 +45,10 @@ Not available: creating/starting/stopping AVDs, snapshots, hardware config, MuMu
 
 ## Versioning
 
-All official packages are versioned together (`2.3.0`). Optional packages require `dsh-android-forge@^2.3.0`; a package built against a different core major version should declare that explicitly and be tested against it.
+All official packages are versioned together (`2.4.0`). Optional packages require `dsh-android-forge@^2.4.0`; a package built against a different core major version should declare that explicitly and be tested against it.
 
 See [`EXTENDING.md`](EXTENDING.md) for a third-party emulator package example.
+
 
 
 

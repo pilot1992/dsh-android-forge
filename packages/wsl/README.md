@@ -28,8 +28,8 @@ The component does **not** install WSL2, an Android SDK, an emulator or an AVD f
 Install the core first:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-2.3.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-wsl-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-2.4.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.4.0/dsh-android-forge-wsl-2.4.0.tgz --ignore-scripts
 ```
 
 Then:
@@ -45,4 +45,5 @@ Configuration is stored in `~/.dsh/android-forge/wsl.json` (override with `DSH_A
 ## Not implemented yet
 
 This is the runtime foundation. It does **not** include App Studio's visual comment workbench, scene checkpoint/restore, candidate handoff, Flutter/React Native adapters or the WebRTC/gRPC gateway. Those are separate optional packages on the roadmap; this package only runs a WSL emulator and makes it visible to the existing core device/stream/touch tools.
+
 

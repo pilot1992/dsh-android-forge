@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 — 2026-12-09
+
+- App Studio candidates are persisted with their source-tree baseline and APK.
+- Add `appstudio_candidate`: list, validate (reinstall/start), promote with `confirm=true`, and discard. Promotion refuses to overwrite a source tree that changed after the candidate was copied.
+- Add `appstudio_iteration`: generate a markdown iteration prompt from comments and the latest candidate; it does not create a DSH session or edit source automatically.
+- The App Studio page shows the latest candidate with validate/promote/discard/iteration buttons.
+
 ## 2.3.0 — 2026-12-09
 
 - Add optional `dsh-android-forge-appstudio`: backend tools for project registry, candidate Gradle builds/install/launch, native debug-scene export/restore, comment drafts, plus a compact App Studio page with live screen and click-to-comment.

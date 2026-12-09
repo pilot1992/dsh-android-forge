@@ -62,8 +62,12 @@ export function createAppStudioRoutes({ getService }) {
         try {
           const projects = await service.listProjects()
           const comments = {}
-          for (const project of projects) comments[project.id] = (await service.listComments(project.id)).comments ?? []
-          sendJson(response, 200, { ok: true, projects, comments })
+          const candidates = {}
+          for (const project of projects) {
+            comments[project.id] = (await service.listComments(project.id)).comments ?? []
+            candidates[project.id] = (await service.listCandidates(project.id)).candidates ?? []
+          }
+          sendJson(response, 200, { ok: true, projects, comments, candidates })
         } catch (error) {
           sendJson(response, 500, { ok: false, message: String(error?.message ?? error) })
         }
@@ -99,6 +103,19 @@ export function createAppStudioRoutes({ getService }) {
         if (body.action === 'clear') return await service.clearComments(body.project)
         return await service.listComments(body.project)
       }),
+    },
+    {
+      path: `${PREFIX}/candidate`,
+      handler: routeHandler(getService, async (service, body) => {
+        if (body.action === 'validate') return await service.validateCandidate(body.candidate, body.serial)
+        if (body.action === 'promote') return await service.promoteCandidate(body.candidate, { confirm: body.confirm === true })
+        if (body.action === 'discard') return await service.discardCandidate(body.candidate)
+        return await service.listCandidates(body.project)
+      }),
+    },
+    {
+      path: `${PREFIX}/iteration`,
+      handler: routeHandler(getService, async (service, body) => await service.iterationPrompt(body.project)),
     },
   ]
 }

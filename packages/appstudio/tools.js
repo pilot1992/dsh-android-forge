@@ -177,6 +177,73 @@ export function createAppStudioTools({ getService }) {
         return { ok: false, message: oneLine(error?.message ?? error, 500) }
       }
     },
+  }, {
+    name: 'appstudio_candidate',
+    description: '管理 App Studio candidate：list 列出项目的 candidate；validate 把 candidate APK 重新安装/启动到设备并标记验证结果；promote 在源目录未被外部修改时把 candidate 覆盖回源目录（必须 confirm=true，会覆盖源文件）；discard 删除 candidate 目录。',
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['action'],
+      properties: {
+        action: { type: 'string', enum: ['list', 'validate', 'promote', 'discard'], description: 'list 列表；validate 验证；promote 应用；discard 丢弃。' },
+        project: { type: 'string', description: 'list 的项目 id/名称；validate/promote/discard 可省略。' },
+        candidate: { type: 'string', description: 'validate/promote/discard 的 candidate id。' },
+        serial: { type: 'string', description: 'validate 的目标设备 serial。' },
+        confirm: { type: 'boolean', description: 'promote 必须为 true；第一次调用不带 confirm 只会返回提示。' },
+      },
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true, properties: { ok: { type: 'boolean' }, candidates: { type: 'array', items: { type: 'object', additionalProperties: true } }, candidate: { type: 'object', additionalProperties: true }, message: { type: 'string' } }, required: ['ok'] },
+      render(_args, value) {
+        if (value.ok !== true) return text(value.message ?? 'candidate 操作失败。')
+        if (Array.isArray(value.candidates)) return text(value.candidates.length === 0 ? '这个项目没有 candidate。' : value.candidates.map(item => `- ${item.id} · ${item.status} · ${item.apk || '无 APK'}`).join('\n'))
+        return text(value.message ?? 'candidate 操作完成。')
+      },
+    },
+    presentCall(args) { return { card: 'generic', title: `App Studio candidate：${args?.action ?? ''}`, kind: args?.action === 'validate' || args?.action === 'promote' ? 'execute' : 'read' } },
+    async execute(args, exec) {
+      const service = getService()
+      if (service === undefined) return { ok: false, message: 'App Studio 组件还没准备好。' }
+      try {
+        if (args?.action === 'list') return await service.listCandidates(args?.project)
+        if (args?.action === 'validate') return await service.validateCandidate(args?.candidate, args?.serial, exec?.signal)
+        if (args?.action === 'promote') return await service.promoteCandidate(args?.candidate, { confirm: args?.confirm === true })
+        if (args?.action === 'discard') return await service.discardCandidate(args?.candidate)
+        return { ok: false, message: 'action 必须是 list/validate/promote/discard。' }
+      } catch (error) {
+        return { ok: false, message: oneLine(error?.message ?? error, 500) }
+      }
+    },
+  }, {
+    name: 'appstudio_iteration',
+    description: '生成一份 App Studio 迭代提示：把项目、最新 candidate 和评论草稿写成 markdown 文件，交给 agent 作为修改/构建/验证的上下文。不会自动创建 DSH session 或自动修改源码。',
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['action', 'project'],
+      properties: {
+        action: { type: 'string', enum: ['prompt'], description: 'prompt 生成迭代提示文件。' },
+        project: { type: 'string', description: '项目 id/名称/目录。' },
+      },
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true, properties: { ok: { type: 'boolean' }, prompt: { type: 'string' }, path: { type: 'string' }, message: { type: 'string' } }, required: ['ok'] },
+      render(_args, value) {
+        if (value.ok !== true) return text(value.message ?? '生成迭代提示失败。')
+        return text(`迭代提示已生成：${value.path}\n\n${value.prompt}`)
+      },
+    },
+    presentCall() { return { card: 'generic', title: 'App Studio 迭代提示', kind: 'read' } },
+    async execute(args, exec) {
+      const service = getService()
+      if (service === undefined) return { ok: false, message: 'App Studio 组件还没准备好。' }
+      try {
+        if (args?.action === 'prompt') return await service.iterationPrompt(args?.project)
+        return { ok: false, message: 'action 必须是 prompt。' }
+      } catch (error) {
+        return { ok: false, message: oneLine(error?.message ?? error, 500) }
+      }
+    },
   }]
 }
 
