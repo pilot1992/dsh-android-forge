@@ -3,7 +3,9 @@
 ## 2.0.1 — 2026-12-08
 
 - Fix the core package `exports` map to add `"."`, so DSH can import `dsh-android-forge` after the core moved to `packages/core`.
-- Install the core and optional packages as separate bundles in the local profile.
+- Add `dsh.manifestVersion`, `engines.dsh` and `dsh.compatibility.dsh` to every package.
+- Add a Release workflow that packs core + optional packages and attaches the tarballs to a `v*` release.
+- Document one-command installation with `dsh plugin add <release tarball URL>`; verified against a local profile.
 
 ## 2.0.0 — 2026-12-08
 
