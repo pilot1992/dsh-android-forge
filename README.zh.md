@@ -22,6 +22,7 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 | `dsh-android-forge-mumu` | `packages/mumu` | 可选 bundle | MuMu 实例检测、UUID/端口身份、启动/停止/连接 |
 | `dsh-android-forge-external` | `packages/external` | 可选 bundle | LDPlayer/BlueStacks/Nox/Genymotion/WSA 检测与连接 |
 | `dsh-android-forge-wsl` | `packages/wsl` | 可选 bundle | WSL2 运行时检测/配置、Linux 模拟器启动/停止、主机 adb 桥接 |
+| `dsh-android-forge-appstudio` | `packages/appstudio` | 可选 bundle | 项目登记、candidate Gradle 构建运行、native debug scene 读写、点击评论和紧凑工作台页面 |
 
 可选包通过 peer dependency 依赖核心：**先装核心，再装可选包**。它们通过公开的 [`extension.js`](packages/core/extension.js) 注册到核心；停用某个可选包只会移除对应能力，不会带崩核心。
 
@@ -33,7 +34,7 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 
 ## 状态
 
-- 版本 2.2.0，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
+- 版本 2.3.0，主要在 Windows 10/11 + DSH 0.2.2-rc.3 上开发和验证。
 - 核心没有运行时 npm 依赖；scrcpy server 作为 Apache-2.0 二进制随核心分发。
 - 这是本地开发工具：它会通过 adb 执行命令、注入触控、读写设备文件；请只对你信任的设备和项目启用。
 
@@ -75,18 +76,19 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 `dsh plugin add` 支持直接装 Release 里的 tarball：安装到 profile 并自动加入 `dsh.profile.bundles`。先装核心：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-2.3.0.tgz --ignore-scripts
 ```
 
 可选组件是独立的 tarball：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-avd-2.2.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-build-2.2.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-toolchain-2.2.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-mumu-2.2.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-external-2.2.0.tgz --ignore-scripts
-dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.2.0/dsh-android-forge-wsl-2.2.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-avd-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-build-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-toolchain-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-mumu-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-external-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-wsl-2.3.0.tgz --ignore-scripts
+dsh plugin --profile desktop add https://github.com/pilot1992/dsh-android-forge/releases/download/v2.3.0/dsh-android-forge-appstudio-2.3.0.tgz --ignore-scripts
 ```
 
 DSH Desktop 的 CLI 在 `resources/runtime/cli/bin/dsh.cmd`；把 `desktop` 换成实际 profile。tarball 里没有安装脚本，所以 `--ignore-scripts` 是安全的。Release 资产由 `release` workflow 在每个 `v*` tag 自动生成。
@@ -191,6 +193,7 @@ CI 在 Windows 上跑单元测试子集和全部 JS 语法检查；真实设备/
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 
 
 

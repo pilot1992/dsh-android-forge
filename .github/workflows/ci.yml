@@ -34,7 +34,7 @@ jobs:
           $tests = @(
             'core', 'components', 'control', 'touch', 'scrcpy', 'tools',
             'routes-files', 'client', 'perf', 'inspect', 'app', 'files',
-            'record', 'stream', 'tests', 'signing', 'spine', 'wsl'
+            'record', 'stream', 'tests', 'signing', 'spine', 'wsl', 'appstudio'
           )
           foreach ($test in $tests) {
             node "test/$test.test.mjs"

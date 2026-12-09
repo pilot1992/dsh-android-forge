@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "App Studio 后端",
+    "description": "App Studio 的项目登记、candidate 构建、native debug scene 读写和评论草稿。需要先装核心和构建组件；当前是后端工具，视觉工作台页面在后续组件里。"
+  }
+}

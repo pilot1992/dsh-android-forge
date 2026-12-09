@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-toolchain",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "JDK and Gradle management for dsh-android-forge.",
   "type": "module",
   "main": "./index.js",
@@ -20,7 +20,7 @@
     "./icon": "./icon.svg"
   },
   "peerDependencies": {
-    "dsh-android-forge": "^2.2.0"
+    "dsh-android-forge": "^2.3.0"
   },
   "devDependencies": {
     "dsh-android-forge": "file:../core"

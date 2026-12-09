@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 — 2026-12-09
+
+- Add optional `dsh-android-forge-appstudio`: backend tools for project registry, candidate Gradle builds/install/launch, native debug-scene export/restore, comment drafts, plus a compact App Studio page with live screen and click-to-comment.
+- Include a native `AppStudioScene.java` debug bridge template; scene restore writes `appstudio-resume.json`, restarts and reads the checkpoint back.
+- App Studio routes are registered on the core webserver; the page is a separate main/sidebar slot and does not change the Android tab.
+- Not yet included: Flutter/React Native scene adapters, agent iteration/candidate promotion, layout/text generation, WebRTC/gRPC and the full visual scene protocol.
+
 ## 2.2.0 — 2026-12-09
 
 - Add optional `dsh-android-forge-wsl`: WSL2/KVM/SDK/AVD status, persisted configuration (`~/.dsh/android-forge/wsl.json`), emulator start/stop, host adb connect, explicit WSL command execution and emulator logs.

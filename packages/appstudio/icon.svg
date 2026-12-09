@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Android workshop">
+  <rect x="4.5" y="6.5" width="27" height="22" rx="4.2" fill="#EEF7F1" stroke="#2F3B47" stroke-width="1.8"/>
+  <path d="M4.9 13.4h26.2" stroke="#2F3B47" stroke-width="1.4" opacity="0.65"/>
+  <circle cx="8.6" cy="10" r="1.1" fill="#2F3B47" opacity="0.65"/>
+  <circle cx="12" cy="10" r="1.1" fill="#2F3B47" opacity="0.65"/>
+  <path d="M13.6 17.3 11.9 15M22.4 17.3 24.1 15" stroke="#3C8F63" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="12.2" y="17.9" width="11.6" height="6.9" rx="3.4" fill="#3C8F63"/>
+  <circle cx="15.9" cy="20.7" r="1" fill="#EEF7F1"/>
+  <circle cx="20.1" cy="20.7" r="1" fill="#EEF7F1"/>
+  <path d="M13.4 28.3h9.2" stroke="#2F3B47" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

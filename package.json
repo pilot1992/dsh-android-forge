@@ -1,6 +1,6 @@
 {
   "name": "dsh-android-forge-monorepo",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Monorepo for the Android workshop: core plus optional AVD, build, toolchain, MuMu and third-party emulator packages.",
   "type": "module",

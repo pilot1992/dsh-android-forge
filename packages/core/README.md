@@ -12,6 +12,7 @@ Optional packages live in the repository's `packages/` directory:
 - `dsh-android-forge-mumu` — MuMu
 - `dsh-android-forge-external` — LDPlayer / BlueStacks / Nox / Genymotion / WSA
 - `dsh-android-forge-wsl` — WSL2 runtime detection, Linux emulator start/stop and host adb bridge
+- `dsh-android-forge-appstudio` — project registry, candidate builds, native debug-scene checkpoint/restore and comment drafts
 
 See the repository [README](../../README.md), [component guide](../../docs/COMPONENTS.md), and [extension guide](../../docs/EXTENDING.md).
 

@@ -1,0 +1,4 @@
+# Optional App Studio backend. Install the core and the build component first.
+- insert:
+    - id: android-forge-appstudio
+      name: dsh-android-forge-appstudio

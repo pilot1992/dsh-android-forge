@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "App Studio backend",
+    "description": "Project registry, candidate builds, native debug-scene checkpoint/restore and comment drafts for App Studio. Requires the core and build components; the visual workbench page is a later component."
+  }
+}
