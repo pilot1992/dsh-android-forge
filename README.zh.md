@@ -56,11 +56,11 @@ DeepSeek Harness 的安卓开发插件：把 Google 的安卓工具链、模拟�
 | `android_sdk` | 列包、安装（emulator、系统镜像、platforms、build-tools…）、删除、更新、接受许可 |
 | `android_adb` | 透传任意 adb 命令 |
 | `android_app` | 安装/卸载/启动/强停/清数据/列包/包信息/权限/前台窗口 |
-| `android_input` | 点按、滑动、长按、双击、逐点拖动（gesture）、跨调用实时指针流（touch：begin → move* → end）、双指捏合（pinch，需 scrcpy 通道）、按屏幕比例滚动、按键、输入文本（ASCII 走 adb；中文给 selector 走 Android CLI）、按元素选择器点按、按标注截图上的编号点按 |
+| `android_input` | 点按、滑动、长按、双击、逐点拖动（gesture）、跨调用实时指针流（touch：begin → move* → end）、双指捏合（pinch，需 scrcpy 通道）、按屏幕比例滚动、按键、输入文本（ASCII 走 adb；中文给 selector 走 Android CLI）、按元素选择器点按（可用 expectText/expectGone 同一次调用验证）、按标注截图上的编号点按 |
 | `android_screen` | 截图（存盘 + 结果里嵌预览，可要求带编号的标注图）、界面结构（树/扁平/带坐标的文本大纲）、录屏（record，3–180 秒 MP4） |
 | `android_logcat` | 按包名/tag/优先级读日志，可先清空 |
 | `android_files` | 设备文件管理：列目录、读文本、建目录、删除、重命名、pull/push、剩余空间 |
-| `android_build` | `quick`（免 Gradle：Java 或 Kotlin，几秒出包；可加 `install=true` 直接装、`launch=true` 装完即启动）/ `gradle` / `scaffold`（quick / gradle / kotlin）/ `describe` / `keystore`（生成发布签名） |
+| `android_build` | `quick`（免 Gradle：Java 或 Kotlin，几秒出包）/ `gradle` / `scaffold`（quick / gradle / kotlin）/ `describe` / `keystore`（生成发布签名）；quick 和 gradle 都支持 `install=true` 直接装、`launch=true` 装完即启动 |
 | `android_task` | 查看/等待/取消长任务（装 SDK 包、启动模拟器、装 APK、构建） |
 | `android_toolchain` | 列出本机 JDK / Gradle（版本、来源、是否适配）、切换当前使用的那一个、按版本一键下载安装、删除插件装的工具链 |
 | `android_perf` | 性能快照（CPU/PSS/堆/掉帧与分位/FPS/温度/电池/磁盘）、连续监测与报告（均值/p95/峰值 + CSV）、两段会话对比、Perfetto trace、Java 堆转储（hprof）、方法 trace（.trace） |

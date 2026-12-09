@@ -95,11 +95,11 @@ The packages are not published to npm; the release tarballs or cloned directorie
 | `android_sdk` | list/install/remove SDK packages and accept licenses |
 | `android_adb` | raw adb passthrough |
 | `android_app` | install/uninstall/launch/force-stop/clear/package info/permissions |
-| `android_input` | tap/swipe/long-press/double-tap/gesture/scroll/key/text/tap_element/tap_label, plus `touch` pointer streams and `pinch` when scrcpy is available |
+| `android_input` | tap/swipe/long-press/double-tap/gesture/scroll/key/text/tap_element/tap_label, plus `touch` pointer streams and `pinch` when scrcpy is available; `tap_element` can verify `expectText` / `expectGone` in the same call |
 | `android_screen` | screenshot, annotated screenshot, UI tree/outline, screen recording |
 | `android_logcat` | package/tag/priority logcat |
 | `android_files` | device file list/read/mkdir/remove/rename/pull/push/space |
-| `android_build` | quick/Gradle/scaffold/keystore need `dsh-android-forge-build` |
+| `android_build` | quick/Gradle/scaffold/keystore need `dsh-android-forge-build`; both quick and Gradle accept `install=true` / `launch=true` |
 | `android_task` | list/wait/cancel long-running tasks |
 | `android_toolchain` | JDK/Gradle list/switch/install/remove needs `dsh-android-forge-toolchain` |
 | `android_perf` | snapshot, continuous monitoring, comparison, Perfetto trace, heap dump, method trace |
