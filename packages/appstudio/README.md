@@ -24,4 +24,5 @@ A small native template is included at `native/AppStudioScene.java` (package `de
 
 ## Not implemented yet
 
-The visual workbench page (live screen, clicking comments, layout/text generation, candidate handoff, agent iteration) and Flutter/React Native scene adapters. This package is the backend foundation they will call.
+Automatic agent session creation/editing, Flutter/React Native scene adapters, layout/text generation, multi-device WebRTC/gRPC transport and the full visual scene protocol. `appstudio_candidate`/`appstudio_iteration` provide the explicit candidate promotion and prompt file that those later layers will use.
+
